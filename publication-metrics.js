@@ -48,7 +48,7 @@
   window.PAPERS.conference.forEach(function (paper) {
     var venue = paper.venue;
     if (/^Findings of /.test(venue)) {
-      paper.metrics = [label('Findings · CCF 目录未单列', 'Findings · not separately listed by CCF', ccf)];
+      paper.metrics = [];
     } else if (/Workshop/i.test(venue)) {
       paper.metrics = [label('Workshop · CCF 目录未单列', 'Workshop · not separately listed by CCF', ccf)];
     } else if (/^(ACL|ACM MM)(,|$)/.test(venue)) {
