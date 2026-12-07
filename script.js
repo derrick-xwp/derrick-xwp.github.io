@@ -535,7 +535,6 @@
     var scholarHtml = pi.scholar ? '<a href="' + escapeHtml(pi.scholar) + '" target="_blank" rel="noopener">Google Scholar</a>' : '';
     var emailHtml = pi.email ? '<a href="mailto:' + escapeHtml(pi.email) + '">' + escapeHtml(pi.email) + '</a>' : '';
     var contactParts = [emailHtml, scholarHtml].filter(Boolean);
-    contactParts.push('<a href="https://github.com/derrick-xwp" target="_blank" rel="noopener">GitHub</a>');
     var contactRow = '<div class="pi-contact" id="contact">' + contactParts.join('') + '</div>';
     var flags = '<div class="profile-flags" aria-label="' + escapeHtml(T.trail) + '">' + [
       ['🇨🇳','中国'],['🇭🇰','中国香港'],['🇸🇬','新加坡'],['🇮🇪','爱尔兰'],['🇵🇰','巴基斯坦']
