@@ -592,13 +592,14 @@
     "venue": "arXiv preprint",
     "status": "preprint",
     "sources": [
-      "https://arxiv.org/abs/2409.08846v1"
+      "https://arxiv.org/abs/2409.08846v3"
     ],
-    "arxiv": "2409.08846v1",
-    "url": "https://arxiv.org/abs/2409.08846v1",
+    "arxiv": "2409.08846v3",
+    "url": "https://arxiv.org/abs/2409.08846v3",
     "doi": "10.48550/arXiv.2409.08846",
-    "title": "FP-VEC: Fingerprinting Large Language Models via Efficient Vector Addition",
-    "note": "Pinned to v1, whose title and author list match the CV; later versions change authorship."
+    "title": "Fingerprint Vector: Enabling Scalable and Efficient Model Fingerprint Transfer via Vector Addition",
+    "revised": 2025,
+    "note": "Updated to the latest public arXiv v3; author list and contribution notes are taken from the same version."
   },
   {
     "match": "Gentel-safe: A Unified Benchmark and Shielding Framework for Defending Against Prompt Injection Attacks",

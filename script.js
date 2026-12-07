@@ -88,8 +88,16 @@
     return d;
   }
 
+  function profileUi(lang) {
+    return window.PROFILE_UI[lang] || window.PROFILE_UI.en;
+  }
+
+  function isSelfAuthor(name) {
+    return /^(?:W\.\s*Xing|Wenpeng Xing)$/i.test(name.replace(/[*†]+$/, ''));
+  }
+
   function renderStaticStrings(d, lang) {
-    var chinese = lang === 'zh' || lang === 'zhtw';
+    var L = profileUi(lang);
     var researchData = window.HIGHLIGHTS && (window.HIGHLIGHTS[lang] || window.HIGHLIGHTS.en);
     document.getElementById('personal-research').innerHTML = (researchData || []).map(function (item, index) {
       var published = window.PAPERS ? window.PAPERS.journal.concat(window.PAPERS.conference) : [];
@@ -98,7 +106,7 @@
       }).filter(function (entry) {
         if (!entry.paper) return false;
         var authors = entry.paper.authors.split(/,\s*/);
-        var self = authors.find(function (author) { return /^W\.\s*Xing[*†]*$/.test(author); });
+        var self = authors.find(function (author) { return isSelfAuthor(author); });
         return !!self && (authors[0] === self || /[*†]/.test(self));
       }).map(function (entry) {
         var work = entry.work;
@@ -106,7 +114,7 @@
         var link = paper && paper.cite.match(/<a href="([^"]+)"/);
         return link ? '<a href="' + link[1] + '" target="_blank" rel="noopener">' + escHtml(work.label) + '</a>' : escHtml(work.label);
       }).join(' · ');
-      return '<article><div><h3>' + escHtml(item.title) + '</h3><p>' + escHtml(item.desc) + '</p>' + (works ? '<p class="research-publications">' + (chinese ? '代表论文：' : 'Selected publications: ') + works + '</p>' : '') + '</div></article>';
+      return '<article><div><h3>' + escHtml(item.title) + '</h3><p>' + escHtml(item.desc) + '</p>' + (works ? '<p class="research-publications">' + L.selected + works + '</p>' : '') + '</div></article>';
     }).join('');
     var dAbout = resolveAboutCopy(d, lang || currentLang);
     if (d.centerName) {
@@ -158,7 +166,9 @@
     if (newsTitle && d.newsTitle) newsTitle.textContent = d.newsTitle;
     var pubTitle = document.getElementById('pub-title');
     if (pubTitle && d.pubTitle) pubTitle.textContent = d.pubTitle;
-    document.getElementById('pub-author-note').textContent = (lang === 'zh' || lang === 'zhtw') ? '* 共同第一作者；† 通讯作者。' : '* Equal contribution; † Corresponding author.';
+    document.getElementById('pub-author-note').textContent = L.authorNote;
+    document.getElementById('paper-search').placeholder = L.search;
+    document.getElementById('paper-search').setAttribute('aria-label', L.search);
     var pubJournalLabel = document.getElementById('pub-journal-label');
     if (pubJournalLabel && d.pubJournalLabel) pubJournalLabel.textContent = d.pubJournalLabel;
     var pubConfLabel = document.getElementById('pub-conf-label');
@@ -259,7 +269,7 @@
       var status = granted
         ? (/Granted/i.test(raw) ? 'Granted' : '已授权')
         : (/Pending/i.test(raw) ? 'Pending' : '受理中');
-      return { title: m[1].trim(), status: status, statusKey: statusKey };
+      return { title: m[1].trim(), status: langStatusLabel(statusKey, currentLang), statusKey: statusKey };
     }
     var granted2 = /已授权|Granted/i.test(str);
     var pending2 = /在审|Submitted|受理中|Pending/i.test(str);
@@ -276,10 +286,7 @@
   }
 
   function langStatusLabel(key, lang) {
-    if (key === 'granted') {
-      return (lang === 'en' || lang === 'ja' || lang === 'ko' || lang === 'th') ? 'Granted' : '已授权';
-    }
-    return (lang === 'en' || lang === 'ja' || lang === 'ko' || lang === 'th') ? 'Pending' : '在审';
+    return profileUi(lang)[key === 'granted' ? 'granted' : 'pending'];
   }
 
   function renderPatentCard(item, number) {
@@ -437,6 +444,7 @@
   function renderPaperCard(item, sectionKey, lang, number) {
     var citation = String(item.cite).replace(/\s*CCF-[ABC]\.?/g, '');
     var cn = lang === 'zh' || lang === 'zhtw';
+    var L = profileUi(lang);
     var roles = [];
     if (item.authors) {
       var authors = escapeHtml(item.authors);
@@ -444,14 +452,14 @@
         var markers = (author.match(/[*†]+$/) || [''])[0];
         var name = author.replace(/[*†]+$/, '');
         var descriptions = [];
-        if (markers.includes('*')) descriptions.push(cn ? '共同第一作者' : 'Equal contribution');
-        if (markers.includes('†')) descriptions.push(cn ? '通讯作者' : 'Corresponding author');
+        if (markers.includes('*')) descriptions.push(L.equal);
+        if (markers.includes('†')) descriptions.push(L.corresponding);
         var nameHtml = escapeHtml(name) + (markers ? '<sup class="author-marker" aria-label="' + escapeHtml(descriptions.join('; ')) + '">' + escapeHtml(markers) + '</sup>' : '');
-        if (/^W\.\s*Xing$/.test(name)) {
+        if (isSelfAuthor(name)) {
           if (markers.includes('†') && item.authors.split(/,\s*/).filter(function (a) {return a.includes('†');}).length > 1) {
-            descriptions = descriptions.map(function (role) {return role === '通讯作者' ? '共同通讯作者' : role === 'Corresponding author' ? 'Co-corresponding author' : role;});
+            descriptions = descriptions.map(function (role) {return role === L.corresponding ? L.coCorresponding : role;});
           }
-          roles = descriptions.filter(function (role) { return role !== '共同第一作者' && role !== 'Equal contribution'; });
+          roles = descriptions.filter(function (role) { return role !== L.equal; });
           nameHtml = '<strong class="paper-author-self">' + nameHtml + '</strong>';
         }
         return nameHtml;
@@ -520,16 +528,17 @@
       return;
     }
     var L = piDetailLabels(lang);
+    var T = profileUi(lang);
     var photoSrc = (pi.avatar && String(pi.avatar).trim()) ? pi.avatar.trim() : getAvatarUrl(pi.gender, pi.name);
     var scholarHtml = pi.scholar ? '<a href="' + escapeHtml(pi.scholar) + '" target="_blank" rel="noopener">Google Scholar</a>' : '';
     var emailHtml = pi.email ? '<a href="mailto:' + escapeHtml(pi.email) + '">' + escapeHtml(pi.email) + '</a>' : '';
     var contactParts = [emailHtml, scholarHtml].filter(Boolean);
     contactParts.push('<a href="https://github.com/derrick-xwp" target="_blank" rel="noopener">GitHub</a>');
     var contactRow = '<div class="pi-contact" id="contact">' + contactParts.join('') + '</div>';
-    var flags = '<div class="profile-flags" aria-label="经历足迹">' + [
+    var flags = '<div class="profile-flags" aria-label="' + escapeHtml(T.trail) + '">' + [
       ['🇨🇳','中国'],['🇭🇰','中国香港'],['🇸🇬','新加坡'],['🇮🇪','爱尔兰'],['🇵🇰','巴基斯坦']
-    ].map(function (flag) {return '<span role="img" aria-label="' + flag[1] + '" title="' + flag[1] + '">' + flag[0] + '</span>';}).join('') + '</div>';
-    var institutions = '<div class="profile-institutions" aria-label="主要学习与工作机构">' + [
+    ].map(function (flag, index) {return '<span role="img" aria-label="' + escapeHtml(T.countries[index]) + '" title="' + escapeHtml(T.countries[index]) + '">' + flag[0] + '</span>';}).join('') + '</div>';
+    var institutions = '<div class="profile-institutions" aria-label="' + escapeHtml(T.institutions) + '">' + [
       ['zju-logo.png','浙江大学'],['images/institutions/hkbu.svg','香港浸会大学'],
       ['images/institutions/hit.png','哈尔滨工业大学'],['images/institutions/ul.svg','University of Limerick'],
       ['images/institutions/astar.png','A*STAR'],['images/institutions/aws.svg','Amazon Web Services']
@@ -563,7 +572,7 @@
     }
 
     if (pi.projects && pi.projects.length) {
-      var projectsLabel = lang === 'zh' || lang === 'zhtw' ? '科研项目与基金' : 'Research projects & grants';
+      var projectsLabel = T.projects;
       html += '<div class="research-block pi-exp-block"><h4 class="research-block-title">' + projectsLabel + '</h4><ul class="pi-timeline">';
       pi.projects.forEach(function (project) {
         html += '<li><span class="pi-timeline-period">' + escapeHtml(project.period) + '</span><span class="pi-timeline-body"><strong>' + escapeHtml(project.title) + '</strong><span class="pi-timeline-desc">' + escapeHtml(project.description) + '</span></span></li>';
