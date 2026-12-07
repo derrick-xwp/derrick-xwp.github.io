@@ -54,7 +54,7 @@
     if(lang==='ko')d.pi.summaryLinks=[{label:'Jie Chen 부교수',href:'https://jchenhkg.github.io/'},{label:'Zaifeng Yang 박사',href:'https://scholar.google.com/citations?user=JPlDaUIAAAAJ'}];
     if(lang==='th')d.pi.summaryLinks=[{label:'รองศาสตราจารย์ Jie Chen',href:'https://jchenhkg.github.io/'},{label:'Dr. Zaifeng Yang',href:'https://scholar.google.com/citations?user=JPlDaUIAAAAJ'}];
     if(themes[lang])window.HIGHLIGHTS[lang]=themes[lang].map(function(t,i){return {title:t[0],desc:t[1],works:window.HIGHLIGHTS.en[i].works.map(function(w){return Object.assign({},w);})};});
-    if(lang==='zhtw'){d.pubPreprintLabel='預印本與在審稿件';d.newsTitle='近期動態';}
+    if(lang==='zhtw'){d.pubTitle='論文';d.pubJournalLabel='期刊論文';d.pubConfLabel='會議論文';d.patentsTitle='發明專利';d.pubPreprintLabel='預印本與在審稿件';d.newsTitle='近期動態';}
     if(lang==='zh')d.pubPreprintLabel='预印本与在审稿件';
     if(lang==='en')d.pubPreprintLabel='Preprints & manuscripts under review';
     if(lang==='ja'){d.pubPreprintLabel='プレプリント・査読中論文';d.newsTitle='最近の活動';}

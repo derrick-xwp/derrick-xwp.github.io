@@ -467,7 +467,9 @@
       if (citation.startsWith(authors)) citation = markedAuthors + citation.slice(authors.length);
     }
     var metrics = (item.metrics || []).map(function (metric) {
-      return '<span class="paper-metric">' + escapeHtml(cn ? metric.zh : metric.en) + '</span>';
+      var label = cn ? metric.zh : metric.en;
+      if (lang === 'zhtw') label = label.replace(/区/g, '區').replace(/适用/g, '適用').replace(/目录/g, '目錄').replace(/单列/g, '單列');
+      return '<span class="paper-metric">' + escapeHtml(label) + '</span>';
     }).join('');
     metrics = roles.map(function (role) { return '<span class="paper-metric paper-contribution">' + escapeHtml(role) + '</span>'; }).join('') + metrics;
     return '<article class="paper-card"><span class="entry-number">[' + number + ']</span><div class="paper-entry-content"><span class="paper-card-title">' + citation + '</span>' + (metrics ? '<div class="paper-metrics">' + metrics + '</div>' : '') + '</div></article>';
