@@ -53,7 +53,7 @@
     if (!el || !nav) return;
     var piLead = nav.piLead ? '<li><a href="#pi-info">' + nav.piLead + '</a></li>' : '';
     var blogHref = blogHubHref();
-    var html = '<ul><li><a href="#content">' + nav.home + '</a></li><li><a href="#news">' + nav.news + '</a></li><li><a href="' + blogHref + '">' + nav.blogs + '</a></li><li><a href="#about">' + nav.about + '</a></li>' + piLead + '<li><a href="#research">' + nav.research + '</a></li><li><a href="#people">' + nav.people + '</a></li><li><a href="#publications">' + nav.papers + '</a></li><li><a href="#patents">' + nav.patents + '</a></li><li><a href="#gallery">' + nav.gallery + '</a></li><li><a href="#contact">' + nav.contact + '</a></li></ul>';
+    var html = '<ul>' + piLead + '<li><a href="#research">' + nav.research + '</a></li><li><a href="#publications">' + nav.papers + '</a></li><li><a href="#patents">' + nav.patents + '</a></li><li><a href="' + blogHref + '">' + nav.blogs + '</a></li><li><a href="#contact">' + nav.contact + '</a></li></ul>';
     el.innerHTML = html;
   }
 
@@ -62,15 +62,11 @@
     if (!el || !nav) return;
     var blogHref = blogHubHref();
     var links = [
-      { href: '#news', label: nav.news },
-      { href: blogHref, label: nav.blogs },
-      { href: '#about', label: nav.about },
       { href: '#pi-info', label: nav.piLead || '' },
       { href: '#research', label: nav.research },
-      { href: '#people', label: nav.people },
       { href: '#publications', label: nav.papers },
       { href: '#patents', label: nav.patents },
-      { href: '#gallery', label: nav.gallery },
+      { href: blogHref, label: nav.blogs },
       { href: '#contact', label: nav.contact }
     ].filter(function (l) { return l.label; });
     el.innerHTML = links.map(function (l) {
@@ -93,6 +89,25 @@
   }
 
   function renderStaticStrings(d, lang) {
+    var chinese = lang === 'zh' || lang === 'zhtw';
+    var researchData = window.HIGHLIGHTS && (window.HIGHLIGHTS[lang] || window.HIGHLIGHTS.en);
+    document.getElementById('personal-research').innerHTML = (researchData || []).map(function (item, index) {
+      var published = window.PAPERS ? window.PAPERS.journal.concat(window.PAPERS.conference) : [];
+      var works = (item.works || []).map(function (work) {
+        return {work:work,paper:published.find(function (entry) { return entry.title.startsWith(work.match); })};
+      }).filter(function (entry) {
+        if (!entry.paper) return false;
+        var authors = entry.paper.authors.split(/,\s*/);
+        var self = authors.find(function (author) { return /^W\.\s*Xing[*†]*$/.test(author); });
+        return !!self && (authors[0] === self || /[*†]/.test(self));
+      }).map(function (entry) {
+        var work = entry.work;
+        var paper = entry.paper;
+        var link = paper && paper.cite.match(/<a href="([^"]+)"/);
+        return link ? '<a href="' + link[1] + '" target="_blank" rel="noopener">' + escHtml(work.label) + '</a>' : escHtml(work.label);
+      }).join(' · ');
+      return '<article><div><h3>' + escHtml(item.title) + '</h3><p>' + escHtml(item.desc) + '</p>' + (works ? '<p class="research-publications">' + (chinese ? '代表论文：' : 'Selected publications: ') + works + '</p>' : '') + '</div></article>';
+    }).join('');
     var dAbout = resolveAboutCopy(d, lang || currentLang);
     if (d.centerName) {
       var logoEl = document.querySelector('.logo');
@@ -143,6 +158,7 @@
     if (newsTitle && d.newsTitle) newsTitle.textContent = d.newsTitle;
     var pubTitle = document.getElementById('pub-title');
     if (pubTitle && d.pubTitle) pubTitle.textContent = d.pubTitle;
+    document.getElementById('pub-author-note').textContent = (lang === 'zh' || lang === 'zhtw') ? '* 共同第一作者；† 通讯作者。' : '* Equal contribution; † Corresponding author.';
     var pubJournalLabel = document.getElementById('pub-journal-label');
     if (pubJournalLabel && d.pubJournalLabel) pubJournalLabel.textContent = d.pubJournalLabel;
     var pubConfLabel = document.getElementById('pub-conf-label');
@@ -266,16 +282,14 @@
     return (lang === 'en' || lang === 'ja' || lang === 'ko' || lang === 'th') ? 'Pending' : '在审';
   }
 
-  function renderPatentCard(item) {
+  function renderPatentCard(item, number) {
     var p = parsePatentItem(item);
     var cls = 'patent-card patent-' + p.statusKey;
-    var html = '<article class="' + cls + '">';
-    html += '<div class="patent-card-badges' + (p.status ? '' : ' is-empty') + '">';
+    var html = '<article class="' + cls + '"><span class="entry-number">[' + number + ']</span><div class="patent-entry-content">';
     if (p.status) {
       html += '<span class="patent-card-status patent-status-' + p.statusKey + '">' + escHtml(p.status) + '</span>';
     }
-    html += '</div>';
-    html += '<span class="patent-card-title">' + escHtml(p.title) + '</span></article>';
+    html += '<span class="patent-card-title">' + escHtml(p.title) + '</span></div></article>';
     return html;
   }
 
@@ -284,14 +298,15 @@
     if (!data || !el) return;
     if (!data.categories || !data.categories.length) return;
     var html = '<div class="patents-layout">';
+    var number = 0;
     data.categories.forEach(function (cat) {
       if (!cat || !cat.items || !cat.items.length) return;
-      html += '<section class="patent-panel"><h3 class="patent-panel-title">' + escHtml(cat.title || '') + '</h3>';
+      html += '<details class="patent-panel"><summary class="patent-panel-title">' + escHtml(cat.title || '') + '</summary>';
       html += '<div class="patents-grid">';
       cat.items.forEach(function (item) {
-        html += renderPatentCard(item);
+        html += renderPatentCard(item, ++number);
       });
-      html += '</div></section>';
+      html += '</div></details>';
     });
     html += '</div>';
     el.innerHTML = html;
@@ -419,23 +434,35 @@
     return { bodyHtml: text, badges: badges };
   }
 
-  function renderPaperCard(item, sectionKey, lang) {
-    var parsed = parsePaperCite(item, sectionKey, lang);
-    var html = '<article class="paper-card">';
-    html += '<div class="paper-card-badges' + (parsed.badges.length ? '' : ' is-empty') + '">';
-    parsed.badges.forEach(function (b) {
-      if (b.stacked && b.sublabel) {
-        html += '<span class="paper-card-badge paper-card-badge-stack paper-badge-' + b.key + '">'
-          + '<span class="paper-card-badge-line">' + escHtml(b.label) + '</span>'
-          + '<span class="paper-card-badge-line paper-card-badge-sub">' + escHtml(b.sublabel) + '</span>'
-          + '</span>';
-      } else {
-        html += '<span class="paper-card-badge paper-badge-' + b.key + '">' + escHtml(b.label) + '</span>';
-      }
-    });
-    html += '</div>';
-    html += '<span class="paper-card-title">' + parsed.bodyHtml + '</span></article>';
-    return html;
+  function renderPaperCard(item, sectionKey, lang, number) {
+    var citation = String(item.cite).replace(/\s*CCF-[ABC]\.?/g, '');
+    var cn = lang === 'zh' || lang === 'zhtw';
+    var roles = [];
+    if (item.authors) {
+      var authors = escapeHtml(item.authors);
+      var markedAuthors = item.authors.split(/,\s*/).map(function (author) {
+        var markers = (author.match(/[*†]+$/) || [''])[0];
+        var name = author.replace(/[*†]+$/, '');
+        var descriptions = [];
+        if (markers.includes('*')) descriptions.push(cn ? '共同第一作者' : 'Equal contribution');
+        if (markers.includes('†')) descriptions.push(cn ? '通讯作者' : 'Corresponding author');
+        var nameHtml = escapeHtml(name) + (markers ? '<sup class="author-marker" aria-label="' + escapeHtml(descriptions.join('; ')) + '">' + escapeHtml(markers) + '</sup>' : '');
+        if (/^W\.\s*Xing$/.test(name)) {
+          if (markers.includes('†') && item.authors.split(/,\s*/).filter(function (a) {return a.includes('†');}).length > 1) {
+            descriptions = descriptions.map(function (role) {return role === '通讯作者' ? '共同通讯作者' : role === 'Corresponding author' ? 'Co-corresponding author' : role;});
+          }
+          roles = descriptions.filter(function (role) { return role !== '共同第一作者' && role !== 'Equal contribution'; });
+          nameHtml = '<strong class="paper-author-self">' + nameHtml + '</strong>';
+        }
+        return nameHtml;
+      }).join(', ');
+      if (citation.startsWith(authors)) citation = markedAuthors + citation.slice(authors.length);
+    }
+    var metrics = (item.metrics || []).map(function (metric) {
+      return '<span class="paper-metric">' + escapeHtml(cn ? metric.zh : metric.en) + '</span>';
+    }).join('');
+    metrics = roles.map(function (role) { return '<span class="paper-metric paper-contribution">' + escapeHtml(role) + '</span>'; }).join('') + metrics;
+    return '<article class="paper-card"><span class="entry-number">[' + number + ']</span><div class="paper-entry-content"><span class="paper-card-title">' + citation + '</span>' + (metrics ? '<div class="paper-metrics">' + metrics + '</div>' : '') + '</div></article>';
   }
 
   function renderPapers(lang) {
@@ -455,12 +482,13 @@
       });
     }
 
+    var number = 0;
     ['journal', 'conference', 'preprints'].forEach(function (key) {
       var el = document.getElementById(keyToId[key]);
       if (!el || !P[key]) return;
-      var sortedPapers = sortPapersByYear(P[key]);
+      var sortedPapers = window.PAPERS_CV_ORDER ? P[key] : sortPapersByYear(P[key]);
       el.innerHTML = sortedPapers.map(function (item) {
-        return renderPaperCard(item, key, lang);
+        return renderPaperCard(item, key, lang, ++number);
       }).join('');
     });
   }
@@ -496,22 +524,33 @@
     var scholarHtml = pi.scholar ? '<a href="' + escapeHtml(pi.scholar) + '" target="_blank" rel="noopener">Google Scholar</a>' : '';
     var emailHtml = pi.email ? '<a href="mailto:' + escapeHtml(pi.email) + '">' + escapeHtml(pi.email) + '</a>' : '';
     var contactParts = [emailHtml, scholarHtml].filter(Boolean);
-    var contactRow = contactParts.length ? '<p class="pi-contact">' + contactParts.join(' · ') + '</p>' : '';
+    contactParts.push('<a href="https://github.com/derrick-xwp" target="_blank" rel="noopener">GitHub</a>');
+    var contactRow = '<div class="pi-contact" id="contact">' + contactParts.join('') + '</div>';
+    var flags = '<div class="profile-flags" aria-label="经历足迹">' + [
+      ['🇨🇳','中国'],['🇭🇰','中国香港'],['🇸🇬','新加坡'],['🇮🇪','爱尔兰'],['🇵🇰','巴基斯坦']
+    ].map(function (flag) {return '<span role="img" aria-label="' + flag[1] + '" title="' + flag[1] + '">' + flag[0] + '</span>';}).join('') + '</div>';
+    var institutions = '<div class="profile-institutions" aria-label="主要学习与工作机构">' + [
+      ['zju-logo.png','浙江大学'],['images/institutions/hkbu.svg','香港浸会大学'],
+      ['images/institutions/hit.png','哈尔滨工业大学'],['images/institutions/ul.svg','University of Limerick'],
+      ['images/institutions/astar.png','A*STAR'],['images/institutions/aws.svg','Amazon Web Services']
+    ].map(function (institution) {return '<div class="profile-institution" title="' + institution[1] + '"><img src="' + institution[0] + '" alt="' + institution[1] + '" loading="lazy"></div>';}).join('') + '</div>';
 
     var html = '';
-    if (sectionHeading) {
-      html += '<h2 class="section-heading pi-section-heading">' + escapeHtml(sectionHeading) + '</h2>';
-    }
     html += '<div class="pi-profile-layout">';
-    html += '<div class="pi-photo-wrap"><img class="pi-photo" src="' + escapeHtml(photoSrc) + '" alt="" loading="lazy"></div>';
+    html += '<aside class="pi-sidebar"><div class="pi-photo-wrap"><img class="pi-photo" src="' + escapeHtml(photoSrc) + '" alt="' + escapeHtml(pi.name) + '" loading="lazy"></div>' + contactRow + flags + '</aside>';
     html += '<div class="pi-profile-body">';
-    html += '<h3 class="pi-name">' + escapeHtml(pi.name) + '</h3>';
-    if (pi.role) html += '<p class="pi-role">' + escapeHtml(pi.role) + '</p>';
-    if (pi.bio) html += '<p class="pi-bio">' + escapeHtml(pi.bio) + '</p>';
-    html += contactRow;
+    if (pi.summary) {
+      var summaryHtml = escapeHtml(pi.summary);
+      (pi.summaryLinks || []).forEach(function (link) {
+        var label = escapeHtml(link.label);
+        summaryHtml = summaryHtml.split(label).join('<a href="' + escapeHtml(link.href) + '" target="_blank" rel="noopener">' + label + '</a>');
+      });
+      html += '<p class="pi-summary">' + summaryHtml + '</p>';
+    }
+    html += '</div></div><div class="pi-profile-details">';
 
     if (pi.workExperience && pi.workExperience.length) {
-      html += '<div class="research-block pi-exp-block"><h4 class="research-block-title">' + escapeHtml(L.work) + '</h4><ul class="pi-timeline">';
+      html += '<div class="research-block pi-exp-block"><div class="pi-work-heading"><h4 class="research-block-title">' + escapeHtml(L.work) + '</h4>' + institutions + '</div><ul class="pi-timeline">';
       pi.workExperience.forEach(function (w) {
         html += '<li><span class="pi-timeline-period">' + escapeHtml(w.period || '') + '</span>';
         html += '<span class="pi-timeline-body"><strong>' + escapeHtml(w.position || '') + '</strong>';
@@ -523,20 +562,27 @@
       html += '</ul></div>';
     }
 
+    if (pi.projects && pi.projects.length) {
+      var projectsLabel = lang === 'zh' || lang === 'zhtw' ? '科研项目与基金' : 'Research projects & grants';
+      html += '<div class="research-block pi-exp-block"><h4 class="research-block-title">' + projectsLabel + '</h4><ul class="pi-timeline">';
+      pi.projects.forEach(function (project) {
+        html += '<li><span class="pi-timeline-period">' + escapeHtml(project.period) + '</span><span class="pi-timeline-body"><strong>' + escapeHtml(project.title) + '</strong><span class="pi-timeline-desc">' + escapeHtml(project.description) + '</span></span></li>';
+      });
+      html += '</ul></div>';
+    }
     if (pi.education && pi.education.length) {
       html += '<div class="research-block pi-exp-block"><h4 class="research-block-title">' + escapeHtml(L.edu) + '</h4><ul class="pi-timeline">';
       pi.education.forEach(function (ed) {
         html += '<li><span class="pi-timeline-period">' + escapeHtml(ed.period || '') + '</span>';
         html += '<span class="pi-timeline-body"><strong>' + escapeHtml(ed.degree || '') + '</strong>';
-        if (ed.institution) html += ' · ' + escapeHtml(ed.institution);
+        if (ed.institution) html += ' · ' + escapeHtml(ed.institution.replace(/\s*[（(]QS\s*#[\d]+[）)]/g, ''));
         if (ed.location) html += ' · ' + escapeHtml(ed.location);
-        if (ed.supervisor) html += '<span class="pi-timeline-desc">' + escapeHtml(ed.supervisor) + '</span>';
         html += '</span></li>';
       });
       html += '</ul></div>';
     }
 
-    html += '</div></div>';
+    html += '</div>';
     el.innerHTML = html;
   }
 
@@ -606,7 +652,7 @@
     if (!el || !news || !news.length) return;
     var html = '';
     news.forEach(function (n) {
-      html += '<article class="news-item"><time datetime="' + n.date + '">' + n.dateLabel + '</time><h3>' + (n.link ? '<a href="' + n.link + '">' + n.title + '</a>' : n.title) + '</h3><p>' + n.summary + '</p></article>';
+      html += '<article class="news-item"><time datetime="' + n.date + '">' + n.dateLabel + '</time><h3>' + (n.link ? '<a href="' + n.link + '">' + n.title + '</a>' : n.title) + '</h3></article>';
     });
     el.innerHTML = html;
   }

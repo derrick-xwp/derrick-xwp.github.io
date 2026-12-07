@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Wenpeng Xing</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="white-theme.css?v=20261207-fitted-portrait-mentor-links">
 </head>
 <body>
   <a href="#content" class="skip-link lang-zh">跳至主内容</a>
@@ -20,8 +18,7 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="header-left">
-        <a href="https://www.zju.edu.cn" target="_blank" rel="noopener" class="header-zju-logo" title="Zhejiang University"><img src="zju-logo.png" alt="Zhejiang University"></a>
-        <a href="http://ibj.zju.edu.cn/" target="_blank" rel="noopener" class="header-ibj-logo" title="Binjiang Institute of Zhejiang University"><img src="ibj-logo.png" alt="Binjiang Institute of Zhejiang University"></a>
+        <a href="#content" class="personal-wordmark">Wenpeng Xing<span>邢文鹏</span></a>
       </div>
       <div class="header-right">
         <nav class="main-nav" aria-label="Main navigation" id="main-nav"></nav>
@@ -44,29 +41,10 @@
   <nav class="quick-nav" id="quick-nav" aria-label="Quick jump to section"></nav>
 
   <main id="content">
-    <section class="hero" aria-label="Home">
-      <div class="hero-bg" role="img" aria-label="Background image"></div>
-      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-overlay"></div>
-      <div class="hero-inner">
-        <h1 id="hero-title">Wenpeng Xing</h1>
-        <p class="hero-subtitle" id="hero-subtitle"></p>
-        <p class="hero-desc" id="hero-desc"></p>
-        <p class="hero-pi" id="hero-pi"></p>
-      </div>
-    </section>
-
     <section id="news" class="section">
       <div class="container">
         <h2 id="news-title"></h2>
         <div class="news-list" id="news-list"></div>
-      </div>
-    </section>
-
-    <section id="about" class="section section-about-rich">
-      <div class="container">
-        <h2 id="about-title"></h2>
-        <div class="about-content" id="about-content"></div>
       </div>
     </section>
 
@@ -80,31 +58,18 @@
       <div class="container">
         <h2 id="research-title"></h2>
         <p class="research-topology-intro" id="research-topology-intro"></p>
-      </div>
-      <div class="research-topology-frame-outer">
-        <iframe id="research-topology-iframe" class="research-topology-iframe" src="agent-trust-governance.html?embed=1&lang=zh" title="" loading="lazy" scrolling="no"></iframe>
-      </div>
-    </section>
-
-    <section id="people" class="section">
-      <div class="container">
-        <h2 id="people-title"></h2>
-        <h3 class="subsec" id="leaders-title"></h3>
-        <div class="people-grid" id="leaders-list"></div>
-        <h3 class="subsec" id="postdocs-title"></h3>
-        <div class="people-grid people-subgrid" id="postdocs-list"></div>
-        <h3 class="subsec" id="scholars-title"></h3>
-        <div class="people-grid people-subgrid" id="scholars-list"></div>
-        <h3 class="subsec" id="alumni-title"></h3>
-        <div class="people-grid people-subgrid" id="alumni-list"></div>
-        <h3 class="subsec" id="collaborators-title"></h3>
-        <div class="people-grid people-subgrid" id="collaborators-list"></div>
+        <div id="personal-research" class="personal-research"></div>
       </div>
     </section>
 
     <section id="publications" class="section section-papers-rich">
       <div class="container">
         <h2 id="pub-title"></h2>
+        <p id="pub-author-note">* 共同第一作者；† 通讯作者。</p>
+        <div class="publication-tools">
+          <input id="paper-search" type="search" aria-label="Search publications" placeholder="搜索论文 / Search publications">
+          <span id="paper-count" aria-live="polite"></span>
+        </div>
         <div class="papers-layout">
           <section class="paper-panel">
             <h3 class="paper-panel-title" id="pub-journal-label"></h3>
@@ -129,13 +94,6 @@
       </div>
     </section>
 
-    <section id="gallery" class="section">
-      <div class="container">
-        <h2 id="gallery-title"></h2>
-        <div class="gallery-grid" id="gallery-content"></div>
-      </div>
-    </section>
-
     <!-- Lightbox for image viewing -->
     <div class="lightbox" id="lightbox">
       <span class="lightbox-close" id="lightbox-close">&times;</span>
@@ -143,22 +101,20 @@
     </div>
   </main>
 
-  <footer id="contact" class="site-footer">
+  <footer class="site-footer">
     <div class="container">
-      <div class="footer-info">
-        <p><strong id="footer-center-name">Wenpeng Xing</strong></p>
-        <p id="footer-affiliation"></p>
-        <p id="footer-location">Hangzhou · China</p>
-        <p id="footer-contact-label"></p>
-      </div>
-      <p class="copyright">© 2025 <span id="copyright-center-name">Wenpeng Xing</span></p>
+      <p class="copyright">© 2026 <span id="copyright-center-name">Wenpeng Xing</span></p>
     </div>
   </footer>
 
   <script src="site-paths.js"></script>
   <script src="content.js"></script>
   <script src="papers.js"></script>
-  <script src="hero-scene.js"></script>
-  <script src="script.js"></script>
+  <script src="publications-cv.js?v=20261207-tnnls"></script>
+  <script src="author-role-audit.js?v=20261207"></script>
+  <script src="publication-metrics.js?v=20261207-no-status-badge"></script>
+  <script src="personal-content.js?v=20261207-mentor-links"></script>
+  <script src="script.js?v=20261207-mentor-links"></script>
+  <script src="publication-search.js"></script>
 </body>
 </html>
