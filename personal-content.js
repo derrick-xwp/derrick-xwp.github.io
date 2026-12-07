@@ -113,7 +113,7 @@
       d.footerAffiliation = copy.en.footerAffiliation;
       d.galleryTitle = copy.en.galleryTitle;
     }
-    d.heroPi = '<a href="mailto:wpxing@zju.edu.cn">Email</a> · <a href="'+d.pi.scholar+'" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://github.com/derrick-xwp" target="_blank" rel="noopener">GitHub</a>';
+    d.heroPi = '<a href="mailto:wpxing@zju.edu.cn">Email</a> · <a href="'+d.pi.scholar+'" target="_blank" rel="noopener">Google Scholar</a>';
   });
   document.addEventListener('DOMContentLoaded',function () {
     var main=document.getElementById('content');
