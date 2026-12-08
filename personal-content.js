@@ -38,7 +38,7 @@
       heroDesc: '我的研究围绕三维视觉与可信人工智能展开，关注神经渲染与三维重建、大语言模型安全与知识产权保护，以及多模态与具身智能安全。',
       galleryTitle: '学术与生活', newsTitle: '近期动态',
       footerAffiliation: '浙江大学计算机科学与技术学院 · 浙江大学滨江研究院',
-      footerContactLabel: '联系：wpxing@zju.edu.cn',
+      footerContactLabel: '联系：wenpxing@cityu.edu.hk',
       aboutTitle: '实习生招聘',
       aboutContent: '<p>欢迎对三维视觉、可信大模型与具身智能感兴趣的同学联系交流。实习申请请附上简历、研究兴趣及可投入时间。</p><p><a href="mailto:recruit@zju-if.com">实习申请：recruit@zju-if.com</a></p>',
       news: [{date:'2026-10',dateLabel:'2026年10月',title:'6 篇合作论文发表于 EMNLP 2026',summary:'FIDES、DECENT、SRAF 发表于主会；TriLens、Composition Collapse、TTS-Guard 发表于 Findings。',link:'#publications'}, {date:'2026-04',dateLabel:'2026年4月',title:'2 篇合作论文获 ACL 2026 Findings 录用',summary:'Silencing the Guardrails 与 MCP-Guard。',link:'#publications'}]
@@ -48,7 +48,7 @@
       heroDesc: '我的研究圍繞三維視覺與可信人工智能展開，關注神經渲染與三維重建、大語言模型安全與知識產權保護，以及多模態與具身智能安全。',
       galleryTitle:'學術與生活',newsTitle:'近期動態',
       footerAffiliation:'浙江大學計算機科學與技術學院 · 浙江大學濱江研究院',
-      footerContactLabel:'聯繫：wpxing@zju.edu.cn',aboutTitle:'實習生招聘',
+      footerContactLabel:'聯繫：wenpxing@cityu.edu.hk',aboutTitle:'實習生招聘',
       aboutContent:'<p>歡迎對三維視覺、可信大模型與具身智能感興趣的同學聯繫交流。實習申請請附上簡歷、研究興趣及可投入時間。</p><p><a href="mailto:recruit@zju-if.com">實習申請：recruit@zju-if.com</a></p>'
     },
     en: {
@@ -56,13 +56,13 @@
       heroDesc:'I work on 3D vision and trustworthy AI, with interests in neural rendering and 3D reconstruction, language model safety and intellectual property protection, and the security of multimodal and embodied AI.',
       galleryTitle:'Academic life',newsTitle:'Recent news',
       footerAffiliation:'College of Computer Science and Technology · Binjiang Institute of Zhejiang University',
-      footerContactLabel:'Contact: wpxing@zju.edu.cn',aboutTitle:'Research internships',
+      footerContactLabel:'Contact: wenpxing@cityu.edu.hk',aboutTitle:'Research internships',
       aboutContent:'<p>Students interested in 3D vision, trustworthy language models, and embodied AI are welcome to get in touch. Please include your CV, research interests, and availability.</p><p><a href="mailto:recruit@zju-if.com">Internship enquiries: recruit@zju-if.com</a></p>',
       news:[{date:'2026-10',dateLabel:'October 2026',title:'Six co-authored papers at EMNLP 2026',summary:'FIDES, DECENT, and SRAF appear in the main proceedings; TriLens, Composition Collapse, and TTS-Guard appear in Findings.',link:'#publications'},{date:'2026-04',dateLabel:'April 2026',title:'Two co-authored papers accepted to Findings of ACL 2026',summary:'Silencing the Guardrails and MCP-Guard.',link:'#publications'}]
     },
-    ja:{heroSubtitle:'博士研究員 · 浙江大学',heroDesc:'私の研究は三次元ビジョンと信頼できる AI を中心に、ニューラルレンダリング、三次元再構成、大規模言語モデルの安全性と知的財産保護、マルチモーダル・エンボディド AI の安全性を扱います。',footerContactLabel:'連絡先：wpxing@zju.edu.cn'},
-    ko:{heroSubtitle:'박사후연구원 · 저장대학교',heroDesc:'저는 3차원 비전과 신뢰할 수 있는 AI를 연구하며, 뉴럴 렌더링과 3차원 재구성, 언어 모델의 안전성과 지식재산 보호, 멀티모달 및 체화 AI 보안에 관심이 있습니다.',footerContactLabel:'연락처: wpxing@zju.edu.cn'},
-    th:{heroSubtitle:'นักวิจัยหลังปริญญาเอก · มหาวิทยาลัยเจ้อเจียง',heroDesc:'งานวิจัยของฉันมุ่งเน้นการมองเห็นสามมิติและ AI ที่น่าเชื่อถือ ครอบคลุม neural rendering การสร้างภาพสามมิติ ความปลอดภัยและทรัพย์สินทางปัญญาของโมเดลภาษา รวมถึงความปลอดภัยของ AI แบบหลายสื่อและ AI ที่มีปฏิสัมพันธ์กับโลกจริง',footerContactLabel:'ติดต่อ: wpxing@zju.edu.cn'}
+    ja:{heroSubtitle:'博士研究員 · 浙江大学',heroDesc:'私の研究は三次元ビジョンと信頼できる AI を中心に、ニューラルレンダリング、三次元再構成、大規模言語モデルの安全性と知的財産保護、マルチモーダル・エンボディド AI の安全性を扱います。',footerContactLabel:'連絡先：wenpxing@cityu.edu.hk'},
+    ko:{heroSubtitle:'박사후연구원 · 저장대학교',heroDesc:'저는 3차원 비전과 신뢰할 수 있는 AI를 연구하며, 뉴럴 렌더링과 3차원 재구성, 언어 모델의 안전성과 지식재산 보호, 멀티모달 및 체화 AI 보안에 관심이 있습니다.',footerContactLabel:'연락처: wenpxing@cityu.edu.hk'},
+    th:{heroSubtitle:'นักวิจัยหลังปริญญาเอก · มหาวิทยาลัยเจ้อเจียง',heroDesc:'งานวิจัยของฉันมุ่งเน้นการมองเห็นสามมิติและ AI ที่น่าเชื่อถือ ครอบคลุม neural rendering การสร้างภาพสามมิติ ความปลอดภัยและทรัพย์สินทางปัญญาของโมเดลภาษา รวมถึงความปลอดภัยของ AI แบบหลายสื่อและ AI ที่มีปฏิสัมพันธ์กับโลกจริง',footerContactLabel:'ติดต่อ: wenpxing@cityu.edu.hk'}
   };
   Object.keys(copy).forEach(function (lang) {
     var d = window.RESUME[lang];
@@ -76,7 +76,7 @@
       {label:lang === 'zh' || lang === 'zhtw' ? '陈杰副教授' : 'Associate Professor Jie Chen',href:'https://jchenhkg.github.io/'},
       {label:lang === 'zh' || lang === 'zhtw' ? 'Zaifeng Yang 博士' : 'Dr. Zaifeng Yang',href:'https://scholar.google.com/citations?user=JPlDaUIAAAAJ'}
     ];
-    d.pi.email = 'wpxing@zju.edu.cn';
+    d.pi.email = 'wenpxing@cityu.edu.hk';
     d.pi.education.forEach(function (item) { delete item.supervisor; });
     var cn = lang === 'zh' || lang === 'zhtw';
     d.nav.piLead = cn ? '经历' : 'Experience';
@@ -113,7 +113,7 @@
       d.footerAffiliation = copy.en.footerAffiliation;
       d.galleryTitle = copy.en.galleryTitle;
     }
-    d.heroPi = '<a href="mailto:wpxing@zju.edu.cn">Email</a> · <a href="'+d.pi.scholar+'" target="_blank" rel="noopener">Google Scholar</a>';
+    d.heroPi = '<a href="mailto:wenpxing@cityu.edu.hk">Email</a> · <a href="'+d.pi.scholar+'" target="_blank" rel="noopener">Google Scholar</a>';
   });
   document.addEventListener('DOMContentLoaded',function () {
     var main=document.getElementById('content');
