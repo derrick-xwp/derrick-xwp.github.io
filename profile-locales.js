@@ -64,6 +64,21 @@
     // Patent titles retain the Chinese originals / existing English translations.
     // Category membership and grant status always come from the same ordered list.
     window.PATENTS_FULL[lang].categories.forEach(function(c,i){c.title=L.patentCategories[i];});
+    // Current appointment and prior postdoc dates follow the user's submitted CV.
+    var cityu = {
+      zh:['博士后研究员','香港城市大学','香港九龙塘','现为浙江大学滨江研究院博士后、助理研究员，','现为香港城市大学博士后研究员，曾任浙江大学滨江研究院企业博士后、助理研究员，'],
+      zhtw:['博士後研究員','香港城市大學','香港九龍塘','現為浙江大學濱江研究院博士後、助理研究員，','現為香港城市大學博士後研究員，曾任浙江大學濱江研究院企業博士後、助理研究員，'],
+      en:['Postdoctoral Fellow','City University of Hong Kong','Kowloon Tong, Hong Kong','I am a postdoctoral researcher and assistant researcher at the Binjiang Institute of Zhejiang University.','I am a Postdoctoral Fellow at City University of Hong Kong. Previously, I was an enterprise postdoctoral fellow and assistant researcher at the Binjiang Institute of Zhejiang University.'],
+      ja:['博士研究員','香港城市大学','香港・九龍塘','浙江大学浜江研究院の博士研究員・助理研究員です。','香港城市大学の博士研究員です。以前は浙江大学浜江研究院で企業博士研究員・助理研究員を務めました。'],
+      ko:['박사후연구원','홍콩시립대학교','가우룽통, 홍콩','저장대학교 빈장연구원의 박사후연구원 겸 조리연구원입니다.','현재 홍콩시립대학교 박사후연구원입니다. 이전에는 저장대학교 빈장연구원에서 기업 박사후연구원 겸 조리연구원으로 근무했습니다.'],
+      th:['นักวิจัยหลังปริญญาเอก','City University of Hong Kong','เกาลูนตง ฮ่องกง','ปัจจุบันเป็นนักวิจัยหลังปริญญาเอกและผู้ช่วยนักวิจัยที่สถาบัน Binjiang แห่งมหาวิทยาลัยเจ้อเจียง','ปัจจุบันเป็นนักวิจัยหลังปริญญาเอกที่ City University of Hong Kong ก่อนหน้านี้เป็นนักวิจัยหลังปริญญาเอกภาคอุตสาหกรรมและผู้ช่วยนักวิจัยที่สถาบัน Binjiang แห่งมหาวิทยาลัยเจ้อเจียง']
+    }[lang];
+    if (!d.pi.summary.includes(cityu[3])) throw new Error('Missing profile opening for ' + lang);
+    d.pi.summary=d.pi.summary.replace(cityu[3],cityu[4]);
+    d.pi.role=cityu[0];
+    d.heroSubtitle=cityu[0]+' · '+cityu[1];
+    d.pi.workExperience[0].period='2024.07 — 2026.06';
+    d.pi.workExperience.unshift({period:'2026.07 — '+present[lang],position:cityu[0],organization:cityu[1],location:cityu[2]});
     delete d.aboutTitle;delete d.aboutContent;delete d.nav.about;
   });
 })();
