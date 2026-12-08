@@ -143,9 +143,10 @@ main > .section > .container { padding-top:28px; border-top:1px solid #aeb4bb; }
 .pi-work-heading .research-block-title { margin:0; }
 /* Wider wordmarks get more horizontal room; compact marks use a lower height
    so their visible artwork has comparable visual weight. Preserve aspect ratios. */
-.profile-institutions { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,.7fr); align-items:center; flex-basis:100%; gap:10px; margin:0; width:100%; }
+.profile-institutions { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,.7fr); align-items:center; flex-basis:100%; gap:10px; margin:0; width:100%; }
 .profile-institution { display:flex; align-items:center; justify-content:center; height:48px; padding:3px; }
 .profile-institution img { display:block; max-width:100%; max-height:32px; width:auto; height:auto; object-fit:contain; }
+.profile-institution img[alt="City University of Hong Kong"] { max-height:38px; }
 .profile-institution img[alt="哈尔滨工业大学"] { filter:brightness(0); max-height:30px; }
 .profile-institution img[alt="Amazon Web Services"] { max-height:28px; }
 .pi-profile-body > .pi-exp-block:first-child { margin-top:0; }

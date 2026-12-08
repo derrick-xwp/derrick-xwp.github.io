@@ -540,6 +540,7 @@
       ['🇨🇳','中国'],['🇭🇰','中国香港'],['🇸🇬','新加坡'],['🇮🇪','爱尔兰'],['🇵🇰','巴基斯坦']
     ].map(function (flag, index) {return '<span role="img" aria-label="' + escapeHtml(T.countries[index]) + '" title="' + escapeHtml(T.countries[index]) + '">' + flag[0] + '</span>';}).join('') + '</div>';
     var institutions = '<div class="profile-institutions" aria-label="' + escapeHtml(T.institutions) + '">' + [
+      ['images/institutions/cityu.svg','City University of Hong Kong'],
       ['zju-logo.png','浙江大学'],['images/institutions/hkbu.svg','香港浸会大学'],
       ['images/institutions/hit.png','哈尔滨工业大学'],['images/institutions/ul.svg','University of Limerick'],
       ['images/institutions/astar.png','A*STAR'],['images/institutions/aws.svg','Amazon Web Services']
