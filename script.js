@@ -19,6 +19,20 @@
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : lang === 'zhtw' ? 'zh-TW' : lang === 'ja' ? 'ja' : lang === 'ko' ? 'ko' : lang === 'th' ? 'th' : 'en');
 
+    var homeViews = {
+      zh: ['11 个房间，415 件物品。面向具身智能研究的住宅三维场景。', '客厅', '厨房', '卧室'],
+      zhtw: ['11 個房間，415 件物品。用於具身智慧研究的住宅三維場景。', '客廳', '廚房', '臥室'],
+      en: ['A 3D apartment for embodied AI research with 11 rooms and 415 objects.', 'Living room', 'Kitchen', 'Bedroom'],
+      ja: ['11室、415点の物体を含む身体性AI研究用の3D住宅環境。', 'リビング', 'キッチン', '寝室'],
+      ko: ['공간 11개와 물체 415개로 구성된 체화 AI 연구용 3D 주거 환경입니다.', '거실', '주방', '침실'],
+      th: ['ฉากบ้านสามมิติสำหรับการวิจัย AI แบบมีร่างกาย ประกอบด้วย 11 ห้องและวัตถุ 415 ชิ้น', 'ห้องนั่งเล่น', 'ห้องครัว', 'ห้องนอน']
+    }[lang];
+    document.getElementById('home150-summary').textContent = homeViews[0];
+    document.querySelectorAll('.home150-views a').forEach(function (link, i) {
+      link.querySelector('img').alt = 'Home150 · ' + homeViews[i + 1];
+      link.querySelector('span').textContent = homeViews[i + 1];
+    });
+
     var langSelect = document.getElementById('lang-select');
     if (langSelect) langSelect.value = lang;
     document.querySelectorAll('.skip-link').forEach(function (el) {
