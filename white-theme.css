@@ -212,9 +212,10 @@ main > .section:not(#pi-info) > .container::before { content:''; position:absolu
   .paper-card,.patent-card { grid-template-columns:36px minmax(0,1fr); gap:8px; }
 }
 
-#home150-showcase { margin: 14px 0 0; scroll-margin-top: 110px; }
-#home150-showcase figcaption { margin-bottom: 10px; }
-.home150-views { display: grid; max-width: 660px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+#home150-showcase { max-width: 860px; margin: 14px 0 0; scroll-margin-top: 110px; }
+#home150-showcase figcaption { margin: 8px 0 0; text-align: center; }
+#home150-summary { font-size: 16px !important; }
+.home150-views { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .home150-views a { position: relative; overflow: hidden; border-radius: 6px; cursor: zoom-in; }
 .home150-views img { display: block; width: 100%; height: auto; }
 @media(max-width: 600px) {

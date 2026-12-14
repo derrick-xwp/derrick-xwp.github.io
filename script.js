@@ -20,12 +20,12 @@
     document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : lang === 'zhtw' ? 'zh-TW' : lang === 'ja' ? 'ja' : lang === 'ko' ? 'ko' : lang === 'th' ? 'th' : 'en');
 
     var homeViews = {
-      zh: ['面向具身智能研究的住宅三维场景', '客厅', '厨房', '卧室'],
-      zhtw: ['面向具身智慧研究的住宅三維場景', '客廳', '廚房', '臥室'],
-      en: ['A 3D residential scene for embodied AI research', 'Living room', 'Kitchen', 'Bedroom'],
-      ja: ['身体性AI研究のための3D住宅シーン', 'リビング', 'キッチン', '寝室'],
-      ko: ['체화 AI 연구를 위한 3D 주거 환경', '거실', '주방', '침실'],
-      th: ['ฉากบ้านสามมิติสำหรับการวิจัย AI แบบมีร่างกาย', 'ห้องนั่งเล่น', 'ห้องครัว', 'ห้องนอน']
+      zh: ['面向具身智能研究的住宅三维场景', '客厅', '厨房', '卧室', '儿童活动区'],
+      zhtw: ['面向具身智慧研究的住宅三維場景', '客廳', '廚房', '臥室', '兒童活動區'],
+      en: ['A 3D residential scene for embodied AI research', 'Living room', 'Kitchen', 'Bedroom', 'Children’s play area'],
+      ja: ['身体性AI研究のための3D住宅シーン', 'リビング', 'キッチン', '寝室', 'キッズスペース'],
+      ko: ['체화 AI 연구를 위한 3D 주거 환경', '거실', '주방', '침실', '어린이 놀이 공간'],
+      th: ['ฉากบ้านสามมิติสำหรับการวิจัย AI แบบมีร่างกาย', 'ห้องนั่งเล่น', 'ห้องครัว', 'ห้องนอน', 'พื้นที่เล่นสำหรับเด็ก']
     }[lang];
     document.getElementById('home150-summary').textContent = homeViews[0];
     document.querySelectorAll('.home150-views a').forEach(function (link, i) {
