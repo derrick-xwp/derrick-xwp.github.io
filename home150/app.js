@@ -48,7 +48,22 @@ function parent(i,n,id){
  return g
 }
 async function load(){
- const [list,binary]=await Promise.all(['house.json','house.bin'].map(async (url,i)=>{let r=await fetch(url);if(!r.ok)throw Error(url);return i?r.arrayBuffer():r.json()}))
+ let done=0
+ const total=20
+ async function part(i){
+  for(let attempt=0;attempt<3;attempt++){
+   try{
+    const r=await fetch('part'+i+'.bin',{signal:AbortSignal.timeout(45000)})
+    if(!r.ok)throw Error(r.status)
+    const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+    $('loading').textContent='Home150  /  Loading '+Math.round(++done*100/total)+'%'
+    return bytes
+   }catch(e){if(attempt===2)throw e}
+  }
+ }
+ const [list,parts]=await Promise.all([fetch('house.json').then(r=>r.json()),Promise.all(Array.from({length:total},(_,i)=>part(i)))])
+ const binary=await new Blob(parts).arrayBuffer()
+ if(binary.byteLength!==58542750)throw Error('Incomplete apartment')
  let a=new Uint16Array(binary),k=0
  for(let [i,n,id,count,color,img] of list){
   let pos=new Float32Array(count*3),uv=new Float32Array(count*2)
@@ -193,4 +208,4 @@ function loop(now){
  $('tip').textContent=held?'Holding '+held.userData.label+' · Tap a surface to place':overview?'Select a room to enter':hover?hover.userData.label+' · Click to interact':'Drag to look around · Click to interact'
  renderer.render(scene,camera)
 }
-load().catch(e=>{$('loading').textContent='Could not load Home150. Serve this folder over HTTP.';console.error(e)})
+load().catch(e=>{$('loading').textContent='Could not load Home150. Reload to retry.';console.error(e)})
