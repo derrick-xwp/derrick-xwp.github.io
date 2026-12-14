@@ -212,16 +212,11 @@ main > .section:not(#pi-info) > .container::before { content:''; position:absolu
   .paper-card,.patent-card { grid-template-columns:36px minmax(0,1fr); gap:8px; }
 }
 
-#home150-showcase { margin: 1.5rem 0 2rem; scroll-margin-top: 90px; }
-#home150-showcase h3 { font-size: 1.45rem; margin: 0; color: #26384a; }
-#home150-summary { color: #586577; margin: .4rem 0 1rem; }
-.home150-views { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
-.home150-views a { position: relative; overflow: hidden; border-radius: 9px; background: #edf0f2; cursor: zoom-in; }
-.home150-views a:first-child { grid-row: span 2; }
-.home150-views img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 8/5; }
-.home150-views span { position: absolute; bottom: 10px; left: 10px; background: #ffffffe8; color: #111; font-size: .85rem; border-radius: 4px; padding: 3px 9px; }
-@media(max-width: 680px) {
-  .home150-views { grid-template-columns: 1fr 1fr; gap: 6px; }
-  .home150-views a:first-child { grid-area: 1 / 1 / 2 / 3; }
-  .home150-views span { bottom: 6px; left: 6px; font-size: .75rem; }
+#home150-showcase { margin: 14px 0 0; scroll-margin-top: 110px; }
+#home150-showcase figcaption { margin-bottom: 10px; }
+.home150-views { display: grid; max-width: 660px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.home150-views a { position: relative; overflow: hidden; border-radius: 6px; cursor: zoom-in; }
+.home150-views img { display: block; width: 100%; height: auto; }
+@media(max-width: 600px) {
+  .home150-views { gap: 5px; }
 }

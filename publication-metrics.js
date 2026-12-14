@@ -11,7 +11,7 @@
   function journal(index, zone, impact, impactSource, casSource, quartileSource) {
     return [
       label(index, index, impactSource),
-      label('中科院 ' + zone + ' 区（2025）', 'CAS Zone ' + zone + ' (2025)', casSource),
+      typeof zone === 'object' ? zone : label('中科院 ' + zone + ' 区（2025）', 'CAS Zone ' + zone + ' (2025)', casSource),
       label('JCR Q1（2025）', 'JCR Q1 (2025)', quartileSource || impactSource),
       label('IF ' + impact + '（2025）', 'IF ' + impact + ' (2025)', impactSource)
     ];
@@ -24,9 +24,10 @@
       paper.metrics = journal('SCIE', 1, '30.4',
         'https://bioguider.cn/journal.php?issn=0360-0300', casComputing);
     } else if (venue.startsWith('Machine Intelligence Research')) {
-      paper.metrics = journal('ESCI', 2, '10.0',
+      var xinrui = label('新锐分区1区（2026）', 'Xinrui Zone 1 (2026)', 'https://www.ablesci.com/journal/detail?id=5deLLD');
+      paper.metrics = journal('ESCI', xinrui, '10.0',
         'https://link.springer.com/journal/11633',
-        'https://ia.cas.cn/qtgn/tzgg/202511/t20251112_8011013.html',
+        null,
         'https://journalcompass.com/journals/machine-intelligence-research-2731538x.html');
     } else if (venue.startsWith('IEEE Transactions on Image Processing')) {
       paper.metrics = [rank('A')].concat(journal('SCIE', 1, '15.3', ieee, casComputing));
