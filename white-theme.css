@@ -221,9 +221,3 @@ main > .section:not(#pi-info) > .container::before { content:''; position:absolu
 @media(max-width: 600px) {
   .home150-views { gap: 5px; }
 }
-
-.personal-research article > div { min-width: 0; width: 100%; max-width: 860px; }
-.research-figure { max-width: 740px; margin: 20px auto 0; }
-.research-figure a { display: block; cursor: zoom-in; }
-.research-figure img { display: block; width: 100%; height: auto; }
-.research-figure figcaption { margin-top: 8px; text-align: center; font-size: 16px !important; }

@@ -109,25 +109,6 @@
     return /^(?:W\.\s*Xing|Wenpeng Xing)$/i.test(name.replace(/[*†]+$/, ''));
   }
 
-  var researchFigures = {
-    'Temporal-MPI:': ['temporal-mpi', 939, 2],
-    'MCP-Guard:': ['mcp-guard', 859, 1],
-    'FIDES:': ['fides', 940, 1],
-    'Towards Robust and Secure Embodied AI:': ['embodied', 1023, 1]
-  };
-
-  function researchFigure(item, lang) {
-    var source = (item.works || []).find(function (w) { return researchFigures[w.match]; });
-    if (!source) return '';
-    var figure = researchFigures[source.match];
-    var path = 'research-figures/' + figure[0] + '.png';
-    var prefix = {zh:'图 ', zhtw:'圖 ', en:'Fig. ', ja:'図 ', ko:'그림 ', th:'รูปที่ '}[lang];
-    var caption = escHtml(source.label) + ' · ' + prefix + figure[2];
-    return '<figure class="research-figure"><a href="' + path + '"><img src="' + path +
-      '" width="2101" height="' + figure[1] + '" loading="lazy" decoding="async" alt="' +
-      escHtml(item.title) + ' · ' + caption + '"></a><figcaption>' + caption + '</figcaption></figure>';
-  }
-
   function renderStaticStrings(d, lang) {
     var L = profileUi(lang);
     var researchData = window.HIGHLIGHTS && (window.HIGHLIGHTS[lang] || window.HIGHLIGHTS.en);
@@ -146,7 +127,7 @@
         var link = paper && paper.cite.match(/<a href="([^"]+)"/);
         return link ? '<a href="' + link[1] + '" target="_blank" rel="noopener">' + escHtml(work.label) + '</a>' : escHtml(work.label);
       }).join(' · ');
-      return '<article><div><h3>' + escHtml(item.title) + '</h3><p>' + escHtml(item.desc) + '</p>' + (works ? '<p class="research-publications">' + L.selected + works + '</p>' : '') + researchFigure(item, lang) + '</div></article>';
+      return '<article><div><h3>' + escHtml(item.title) + '</h3><p>' + escHtml(item.desc) + '</p>' + (works ? '<p class="research-publications">' + L.selected + works + '</p>' : '') + '</div></article>';
     }).join('');
     var dAbout = resolveAboutCopy(d, lang || currentLang);
     if (d.centerName) {
