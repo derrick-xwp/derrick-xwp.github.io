@@ -118,7 +118,7 @@ input::placeholder,textarea::placeholder { color:#000; opacity:1; }
 .lightbox-close { background:#fff; border-radius:50%; }
 
 /* Consistent text size; sections are distinguished by weight, rules and spacing. */
-:root { --max-width:1040px; }
+:root { --max-width:1040px; --divider-space:21px; }
 main#content { padding-top:72px; }
 main > .section:first-of-type > .container { border-top:0; padding-top:0; }
 main > .section, #contact { scroll-margin-top:100px; }
@@ -131,7 +131,11 @@ h1,h2,h3,h4,.section-heading { font-weight:700!important; }
 .hero h1 { line-height:1.75; margin:0 0 .35rem; }
 .hero-subtitle { margin:0; }
 .section,.section:nth-child(even),.section:nth-of-type(2n),#about { background:#fff; padding:36px 0; }
-main > .section > .container { padding-top:28px; border-top:1px solid #aeb4bb; }
+/* Each boundary gets one gap on either side of its rule. */
+main#content > .section { padding-bottom:var(--divider-space); }
+main#content > .section + .section { padding-top:0; }
+main > .section > .container { padding-top:var(--divider-space); }
+main#content > .section > .container > h2 { margin-bottom:16px; }
 .section h2,.section-heading,#about h2 { display:block; margin:0 0 24px; padding:0; }
 .pi-profile-layout { padding:0; border:0; border-radius:0; grid-template-columns:230px minmax(0,1fr); gap:32px; }
 .pi-sidebar { width:230px; max-width:100%; }
@@ -139,7 +143,7 @@ main > .section > .container { padding-top:28px; border-top:1px solid #aeb4bb; }
 .pi-sidebar .pi-contact { display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin:14px 0 0; overflow-wrap:anywhere; }
 .pi-sidebar .pi-contact a { max-width:100%; }
 .profile-flags { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:14px; line-height:1.25; }
-.pi-work-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 20px; margin-bottom:16px; }
+.pi-work-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 20px; margin-bottom:13px; }
 .pi-work-heading .research-block-title { margin:0; }
 /* Wider wordmarks get more horizontal room; compact marks use a lower height
    so their visible artwork has comparable visual weight. Preserve aspect ratios. */
@@ -153,7 +157,13 @@ main > .section > .container { padding-top:28px; border-top:1px solid #aeb4bb; }
 .pi-photo-wrap { border-radius:2px; }
 .pi-bio { margin-top:0; }
 .research-block.pi-exp-block { padding:0; background:transparent; border:0; }
-.pi-profile-details > .pi-exp-block { margin-top:28px; padding-top:28px; border-top:1px solid #aeb4bb; }
+.pi-profile-details > .pi-exp-block {
+  margin-top:var(--divider-space);
+  padding-top:var(--divider-space);
+  border-top:1px solid #aeb4bb;
+}
+.pi-timeline li:first-child { padding-top:5px; }
+.pi-timeline li:last-child { padding-bottom:0; }
 .personal-research article { padding:18px 0; }
 .personal-research article:first-child { padding-top:0; }
 .personal-research article:last-child { border-bottom:0; padding-bottom:0; }
@@ -170,7 +180,8 @@ main > .section > .container { padding-top:28px; border-top:1px solid #aeb4bb; }
 .paper-contribution { font-weight:700; }
 .paper-metric { display:inline-block; border:1px solid #c9cdd2; border-radius:2px; padding:1px 8px; font-weight:400; text-decoration:none; }
 .patents-layout,.patents-grid { display:flex; flex-direction:column; gap:0; }
-.patent-panel { border:0; padding:0; margin-bottom:24px; }
+.patent-panel { border:0; padding:0; margin-bottom:18px; }
+.patent-panel:last-child { margin-bottom:0; }
 .patent-panel-title { padding-bottom:10px; margin-bottom:0; border-bottom:1px solid #dce2e8; }
 .patent-panel-title { cursor:pointer; }
 .patent-card { border:0; border-bottom:1px solid #e7ebef; border-radius:0; padding:12px 0; display:grid; grid-template-columns:44px minmax(0,1fr); align-items:baseline; gap:12px; }
@@ -278,11 +289,13 @@ main > .section > .container { padding-top:28px; border-top:1px solid #aeb4bb; }
   .personal-wordmark span { display:none; }
 }
 @media (max-width:768px) {
+  :root { --divider-space:18px; }
   #news, #experience { scroll-margin-top:145px; }
   #news { margin-top:22px; padding-block:14px 10px; }
   .news-item { grid-template-columns:4em minmax(0,1fr); gap:8px; padding-block:9px; }
 }
-.site-footer { background:#fff; padding:24px 0; }
+.site-footer { background:#fff; padding:var(--divider-space) 0; }
+.site-footer .copyright { margin:0; padding-top:var(--divider-space); }
 /* Photo and work experience share the top row; all following sections span the page. */
 :root { --profile-column:230px; --column-gap:32px; --page-gutter:24px; }
 .header-inner { max-width:var(--max-width); padding-inline:var(--page-gutter); }
