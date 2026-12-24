@@ -31,6 +31,10 @@
         'https://journalcompass.com/journals/machine-intelligence-research-2731538x.html');
     } else if (venue.startsWith('IEEE Transactions on Image Processing')) {
       paper.metrics = [rank('A')].concat(journal('SCIE', 1, '15.3', ieee, casComputing));
+    } else if (venue === 'Neurocomputing') {
+      var source = 'https://www.sci365.cn/journals/neurocomputing-09252312/';
+      paper.metrics = journal('SCIE', 2, '6.7', source, source);
+      paper.metrics.splice(2, 0, label('新锐 2 区 Top（2026）', 'Xinrui Zone 2 Top (2026)', 'https://www.ais.cn/journal/database/6133'));
     } else if (venue.startsWith('Computers in Human Behavior')) {
       paper.metrics = journal('SSCI', 1, '12.2',
         'https://akaturk.com/journals/19419?lang=en',
@@ -48,10 +52,8 @@
   });
   window.PAPERS.conference.forEach(function (paper) {
     var venue = paper.venue;
-    if (/^Findings of /.test(venue)) {
+    if (/^Findings of |Workshop/i.test(venue) || venue === 'IEEE SSE') {
       paper.metrics = [];
-    } else if (/Workshop/i.test(venue)) {
-      paper.metrics = [label('Workshop · CCF 目录未单列', 'Workshop · not separately listed by CCF', ccf)];
     } else if (/^(ACL|ACM MM)(,|$)/.test(venue)) {
       paper.metrics = [rank('A')];
     } else if (/^(EMNLP|ECCV|ICASSP|ICME)(,|$)/.test(venue)) {

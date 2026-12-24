@@ -11,10 +11,10 @@
   };
   window.PROFILE_UI = ui;
   var summaries = {
-    zhtw:'現為浙江大學濱江研究院博士後、助理研究員，獲香港浸會大學電腦科學博士學位，博士師從陳杰副教授；曾在新加坡 A*STAR 開展博士交流，師從 Zaifeng Yang 博士，並曾在亞馬遜 AWS 實習。曾與 Meng Han 博士共事。已發表及獲接收論文 30 餘篇，其中第一作者（含共同第一作者）或通訊作者論文 17 篇，發表與接收期刊包括 IEEE TIP、IEEE TNNLS、ACM Computing Surveys、Machine Intelligence Research，會議包括 ACM MM、ECCV、EMNLP、ICASSP、ICME 及 Findings of ACL／EMNLP 等。參與申請中國發明專利 40 項以上，其中已授權 11 項；曾主持浙江省自然科學基金探索項目，並參與廣東省重點研發計劃及浙江省「尖兵」「領雁」攻關計劃。',
-    ja:'浙江大学浜江研究院の博士研究員・助理研究員です。香港浸会大学で Jie Chen 准教授の指導のもとコンピュータサイエンスの博士号を取得し、シンガポールの A*STAR で Zaifeng Yang 博士の指導のもと博士課程の交流研究を行い、Amazon AWS でインターンを経験しました。Meng Han 博士と共に働いた経験もあります。発表・採択論文は30編以上で、うち第一著者（共同第一著者を含む）または責任著者の論文は17編です。掲載・採択先には IEEE TIP、IEEE TNNLS、ACM Computing Surveys、Machine Intelligence Research、ACM MM、ECCV、EMNLP、ICASSP、ICME、Findings of ACL/EMNLP などがあります。中国の発明特許を40件以上共同出願し、11件が登録済みです。浙江省自然科学基金探索プロジェクトを主宰し、広東省および浙江省の重点研究開発プロジェクトにも参加してきました。',
-    ko:'저장대학교 빈장연구원의 박사후연구원 겸 조리연구원입니다. 홍콩 침회대학교에서 Jie Chen 부교수의 지도로 컴퓨터과학 박사학위를 받았으며, 싱가포르 A*STAR에서 Zaifeng Yang 박사의 지도로 박사과정 교류 연구를 수행하고 Amazon AWS에서 인턴으로 근무했습니다. Meng Han 박사와 함께 근무한 경험도 있습니다. 게재 또는 게재 승인된 논문은 30편 이상이며, 이 중 제1저자·공동 제1저자 또는 교신저자 논문은 17편입니다. 주요 발표 지면은 IEEE TIP, IEEE TNNLS, ACM Computing Surveys, Machine Intelligence Research, ACM MM, ECCV, EMNLP, ICASSP, ICME, Findings of ACL/EMNLP 등입니다. 중국 발명특허 40건 이상을 공동 출원했으며 11건이 등록되었습니다. 저장성 자연과학기금 탐색 과제의 책임자를 맡았고 광둥성 및 저장성의 중점 연구개발 과제에도 참여했습니다.',
-    th:'ปัจจุบันเป็นนักวิจัยหลังปริญญาเอกและผู้ช่วยนักวิจัยที่สถาบัน Binjiang แห่งมหาวิทยาลัยเจ้อเจียง สำเร็จปริญญาเอกด้านวิทยาการคอมพิวเตอร์จาก Hong Kong Baptist University ภายใต้การดูแลของรองศาสตราจารย์ Jie Chen เคยทำวิจัยแลกเปลี่ยนระดับปริญญาเอกที่ A*STAR ประเทศสิงคโปร์ ภายใต้การดูแลของ Dr. Zaifeng Yang และฝึกงานที่ Amazon AWS และเคยทำงานร่วมกับ Dr. Meng Han มีบทความที่ตีพิมพ์หรือได้รับการตอบรับมากกว่า 30 เรื่อง โดยเป็นผู้ประพันธ์อันดับแรก ผู้ประพันธ์อันดับแรกร่วม หรือผู้ประพันธ์รับผิดชอบ 17 เรื่อง ผลงานปรากฏใน IEEE TIP, IEEE TNNLS, ACM Computing Surveys, Machine Intelligence Research, ACM MM, ECCV, EMNLP, ICASSP, ICME และ Findings of ACL/EMNLP ร่วมยื่นคำขอสิทธิบัตรการประดิษฐ์ในจีนมากกว่า 40 รายการ โดยได้รับสิทธิบัตรแล้ว 11 รายการ เคยเป็นหัวหน้าโครงการสำรวจของกองทุนวิทยาศาสตร์ธรรมชาติมณฑลเจ้อเจียง และร่วมโครงการวิจัยและพัฒนาหลักของมณฑลกวางตุ้งและเจ้อเจียง'
+    zhtw:'現為浙江大學濱江研究院博士後、助理研究員，獲香港浸會大學電腦科學博士學位，博士師從陳杰副教授；曾在新加坡 A*STAR 開展博士交流，師從 Zaifeng Yang 博士，並曾在亞馬遜 AWS 實習。曾與 Meng Han 博士共事。已發表及獲接收論文 {total} 篇，其中第一作者（含共同第一作者）或通訊作者論文 17 篇，發表與接收期刊包括 IEEE TIP、IEEE TNNLS、ACM Computing Surveys、Machine Intelligence Research，會議包括 ACM MM、ECCV、EMNLP、ICASSP、ICME 及 Findings of ACL／EMNLP 等。參與申請中國發明專利 40 項以上，其中已授權 11 項；曾主持浙江省自然科學基金探索項目，並參與廣東省重點研發計劃及浙江省「尖兵」「領雁」攻關計劃。',
+    ja:'浙江大学浜江研究院の博士研究員・助理研究員です。香港浸会大学で Jie Chen 准教授の指導のもとコンピュータサイエンスの博士号を取得し、シンガポールの A*STAR で Zaifeng Yang 博士の指導のもと博士課程の交流研究を行い、Amazon AWS でインターンを経験しました。Meng Han 博士と共に働いた経験もあります。発表・採択論文は{total}編で、うち第一著者（共同第一著者を含む）または責任著者の論文は17編です。掲載・採択先には IEEE TIP、IEEE TNNLS、ACM Computing Surveys、Machine Intelligence Research、ACM MM、ECCV、EMNLP、ICASSP、ICME、Findings of ACL/EMNLP などがあります。中国の発明特許を40件以上共同出願し、11件が登録済みです。浙江省自然科学基金探索プロジェクトを主宰し、広東省および浙江省の重点研究開発プロジェクトにも参加してきました。',
+    ko:'저장대학교 빈장연구원의 박사후연구원 겸 조리연구원입니다. 홍콩 침회대학교에서 Jie Chen 부교수의 지도로 컴퓨터과학 박사학위를 받았으며, 싱가포르 A*STAR에서 Zaifeng Yang 박사의 지도로 박사과정 교류 연구를 수행하고 Amazon AWS에서 인턴으로 근무했습니다. Meng Han 박사와 함께 근무한 경험도 있습니다. 게재 또는 게재 승인된 논문은 {total}편이며, 이 중 제1저자·공동 제1저자 또는 교신저자 논문은 17편입니다. 주요 발표 지면은 IEEE TIP, IEEE TNNLS, ACM Computing Surveys, Machine Intelligence Research, ACM MM, ECCV, EMNLP, ICASSP, ICME, Findings of ACL/EMNLP 등입니다. 중국 발명특허 40건 이상을 공동 출원했으며 11건이 등록되었습니다. 저장성 자연과학기금 탐색 과제의 책임자를 맡았고 광둥성 및 저장성의 중점 연구개발 과제에도 참여했습니다.',
+    th:'ปัจจุบันเป็นนักวิจัยหลังปริญญาเอกและผู้ช่วยนักวิจัยที่สถาบัน Binjiang แห่งมหาวิทยาลัยเจ้อเจียง สำเร็จปริญญาเอกด้านวิทยาการคอมพิวเตอร์จาก Hong Kong Baptist University ภายใต้การดูแลของรองศาสตราจารย์ Jie Chen เคยทำวิจัยแลกเปลี่ยนระดับปริญญาเอกที่ A*STAR ประเทศสิงคโปร์ ภายใต้การดูแลของ Dr. Zaifeng Yang และฝึกงานที่ Amazon AWS และเคยทำงานร่วมกับ Dr. Meng Han มีบทความที่ตีพิมพ์หรือได้รับการตอบรับ {total} เรื่อง โดยเป็นผู้ประพันธ์อันดับแรก ผู้ประพันธ์อันดับแรกร่วม หรือผู้ประพันธ์รับผิดชอบ 17 เรื่อง ผลงานปรากฏใน IEEE TIP, IEEE TNNLS, ACM Computing Surveys, Machine Intelligence Research, ACM MM, ECCV, EMNLP, ICASSP, ICME และ Findings of ACL/EMNLP ร่วมยื่นคำขอสิทธิบัตรการประดิษฐ์ในจีนมากกว่า 40 รายการ โดยได้รับสิทธิบัตรแล้ว 11 รายการ เคยเป็นหัวหน้าโครงการสำรวจของกองทุนวิทยาศาสตร์ธรรมชาติมณฑลเจ้อเจียง และร่วมโครงการวิจัยและพัฒนาหลักของมณฑลกวางตุ้งและเจ้อเจียง'
   };
   var themes = {
     zhtw:[['三維重建與神經渲染','圍繞多視圖影像的新視角合成，研究光場融合、顯式輻射場表示與動態場景建模，以及光照、材質與場景表示的聯合最佳化。'],['大語言模型安全與智能體防護','研究潛在表徵與推理過程中的越獄攻擊，分析安全防護失效的原因，並探索面向模型上下文協議（MCP）和工具互動的安全防禦。'],['大模型幻覺檢測與可信推理','研究檢索證據與模型記憶衝突下的回答生成、基於模型內部訊號的幻覺檢測，以及事實知識與組合推理能力的關係。'],['具身智能安全','梳理具身智能系統的安全漏洞與攻擊方式，分析感知、規劃與執行環節的風險及其關聯，關注智能體與物理環境互動時的安全問題。']],
@@ -29,13 +29,97 @@
     th:[['นักวิจัยหลังปริญญาเอกภาคอุตสาหกรรม · ผู้ช่วยนักวิจัย','สถาบัน Binjiang แห่งมหาวิทยาลัยเจ้อเจียง','เขต Binjiang เมืองหางโจว','ศูนย์วิจัยเทคโนโลยีสารสนเทศภายในประเทศ'],['โครงการแลกเปลี่ยนวิจัยระดับปริญญาเอก','Agency for Science, Technology and Research (A*STAR)','สิงคโปร์',''],['นักศึกษาฝึกงานวิศวกรรมพัฒนาซอฟต์แวร์','Amazon Data Services Ireland Ltd. (AWS)','ดับลิน ไอร์แลนด์','ทีมวิศวกรรมเครือข่ายศูนย์ข้อมูล'],['วิศวกร','China Construction Third Engineering Bureau Co., Ltd.','อิสลามาบัดและมุลตาน ปากีสถาน','โครงการทางหลวงเปชาวาร์–การาจี']]
   };
   var projects = {
-    zhtw:[['多模態大模型安全體系研究及應用','廣東省重點研發計劃（2026B1111123004）· 項目骨幹，單位內排名 2'],['基於時空分解與結構化約束的動態三維高斯潑濺層次化重建研究','浙江省自然科學基金探索項目（LMS26F020027）· 項目負責人 · 已終止'],['人工智能安全機理與風險防控技術研究','浙江省「尖兵」「領雁」攻關計劃（2024C01165）· 項目成員']],
-    ja:[['マルチモーダル大規模モデルのセキュリティ体系の研究と応用','広東省重点研究開発計画（2026B1111123004）・主要メンバー、所属機関内順位2位'],['時空間分解と構造制約による動的3D Gaussian Splattingの階層的再構成','浙江省自然科学基金探索プロジェクト（LMS26F020027）・研究代表者・終了（中止）'],['AIの安全機構とリスク予防・制御技術','浙江省「尖兵」「領雁」重点研究開発計画（2024C01165）・プロジェクトメンバー']],
-    ko:[['멀티모달 대규모 모델 보안 체계의 연구 및 응용','광둥성 중점 연구개발 계획(2026B1111123004) · 핵심 참여자, 기관 내 순위 2위'],['시공간 분해와 구조 제약에 기반한 동적 3D 가우시안 스플래팅의 계층적 재구성','저장성 자연과학기금 탐색 과제(LMS26F020027) · 연구책임자 · 중도 종료'],['AI 안전 메커니즘과 위험 예방·통제 기술 연구','저장성 첨병·영안 중점 연구개발 계획(2024C01165) · 참여 연구원']],
-    th:[['การวิจัยและประยุกต์ใช้ระบบความปลอดภัยของโมเดลขนาดใหญ่แบบหลายสื่อ','แผนวิจัยและพัฒนาหลักมณฑลกวางตุ้ง (2026B1111123004) · ผู้ร่วมวิจัยหลัก ลำดับ 2 ภายในหน่วยงาน'],['การสร้างฉาก 3D Gaussian Splatting แบบพลวัตเชิงลำดับชั้นด้วยการแยกองค์ประกอบเชิงพื้นที่และเวลาและข้อจำกัดเชิงโครงสร้าง','โครงการสำรวจของกองทุนวิทยาศาสตร์ธรรมชาติมณฑลเจ้อเจียง (LMS26F020027) · หัวหน้าโครงการ · ยุติแล้ว'],['การวิจัยกลไกความปลอดภัยของ AI และเทคโนโลยีป้องกันและควบคุมความเสี่ยง','แผนวิจัยหลักมณฑลเจ้อเจียง “尖兵”“领雁” (2024C01165) · ผู้ร่วมโครงการ']]
+    zhtw:[['多模態大模型安全體系研究及應用','廣東省重點研發計劃 · 項目骨幹，單位內排名 2'],['基於時空分解與結構化約束的動態三維高斯潑濺層次化重建研究','浙江省自然科學基金探索項目 · 項目負責人 · 已終止'],['人工智能安全機理與風險防控技術研究','浙江省「尖兵」「領雁」攻關計劃 · 項目成員']],
+    ja:[['マルチモーダル大規模モデルのセキュリティ体系の研究と応用','広東省重点研究開発計画・主要メンバー、所属機関内順位2位'],['時空間分解と構造制約による動的3D Gaussian Splattingの階層的再構成','浙江省自然科学基金探索プロジェクト・研究代表者・終了（中止）'],['AIの安全機構とリスク予防・制御技術','浙江省「尖兵」「領雁」重点研究開発計画・プロジェクトメンバー']],
+    ko:[['멀티모달 대규모 모델 보안 체계의 연구 및 응용','광둥성 중점 연구개발 계획 · 핵심 참여자, 기관 내 순위 2위'],['시공간 분해와 구조 제약에 기반한 동적 3D 가우시안 스플래팅의 계층적 재구성','저장성 자연과학기금 탐색 과제 · 연구책임자 · 중도 종료'],['AI 안전 메커니즘과 위험 예방·통제 기술 연구','저장성 첨병·영안 중점 연구개발 계획 · 참여 연구원']],
+    th:[['การวิจัยและประยุกต์ใช้ระบบความปลอดภัยของโมเดลขนาดใหญ่แบบหลายสื่อ','แผนวิจัยและพัฒนาหลักมณฑลกวางตุ้ง · ผู้ร่วมวิจัยหลัก ลำดับ 2 ภายในหน่วยงาน'],['การสร้างฉาก 3D Gaussian Splatting แบบพลวัตเชิงลำดับชั้นด้วยการแยกองค์ประกอบเชิงพื้นที่และเวลาและข้อจำกัดเชิงโครงสร้าง','โครงการสำรวจของกองทุนวิทยาศาสตร์ธรรมชาติมณฑลเจ้อเจียง · หัวหน้าโครงการ · ยุติแล้ว'],['การวิจัยกลไกความปลอดภัยของ AI และเทคโนโลยีป้องกันและควบคุมความเสี่ยง','แผนวิจัยหลักมณฑลเจ้อเจียง “尖兵”“领雁” · ผู้ร่วมโครงการ']]
   };
   var present={zh:'至今',zhtw:'至今',en:'Present',ja:'現在',ko:'현재',th:'ปัจจุบัน'};
-  var newsTitles={zhtw:['2 篇合作論文獲 ICLR 2027 錄用','6 篇合作論文發表於 EMNLP 2026','2 篇合作論文獲 ACL 2026 Findings 錄用'],ja:['共著論文2編がICLR 2027に採択','共著論文6編をEMNLP 2026で発表','共著論文2編がFindings of ACL 2026に採択'],ko:['공동 연구 논문 2편이 ICLR 2027에 채택','공동 연구 논문 6편 EMNLP 2026 발표','공동 연구 논문 2편 Findings of ACL 2026 게재 승인'],th:['บทความวิจัยร่วม 2 เรื่องได้รับการตอบรับจาก ICLR 2027','ผลงานร่วม 6 เรื่องตีพิมพ์ใน EMNLP 2026','ผลงานร่วม 2 เรื่องได้รับการตอบรับใน Findings of ACL 2026']};
+  // A single chronological list keeps dates, search terms and translations together.
+  var news = [
+    {
+      date:'2026-12', query:'ICLR 2027',
+      zh:'2 篇合作论文被 ICLR 2027 接收',
+      zhtw:'2 篇合作論文獲 ICLR 2027 錄用',
+      en:'Two co-authored papers accepted to ICLR 2027',
+      ja:'共著論文2編が ICLR 2027 に採択',
+      ko:'공동 연구 논문 2편이 ICLR 2027에 채택',
+      th:'บทความวิจัยร่วม 2 เรื่องได้รับการตอบรับจาก ICLR 2027'
+    },
+    {
+      date:'2026-12', query:'Latent Fusion Jailbreak',
+      zh:'Latent Fusion Jailbreak 被 IEEE TNNLS 接收',
+      zhtw:'Latent Fusion Jailbreak 獲 IEEE TNNLS 錄用',
+      en:'Latent Fusion Jailbreak accepted by IEEE TNNLS',
+      ja:'Latent Fusion Jailbreak が IEEE TNNLS に採択',
+      ko:'Latent Fusion Jailbreak 논문이 IEEE TNNLS에 게재 승인',
+      th:'บทความ Latent Fusion Jailbreak ได้รับการตอบรับจาก IEEE TNNLS'
+    },
+    {
+      date:'2026-10', query:'EMNLP 2026',
+      zh:'6 篇论文发表于 EMNLP 2026（主会 3 篇，Findings 3 篇）',
+      zhtw:'6 篇論文發表於 EMNLP 2026（主會 3 篇，Findings 3 篇）',
+      en:'Six papers at EMNLP 2026 (three in the main proceedings and three in Findings)',
+      ja:'EMNLP 2026 で論文6編を発表（本会議3編、Findings 3編）',
+      ko:'EMNLP 2026 논문 6편 게재 (본회의 3편, Findings 3편)',
+      th:'บทความ 6 เรื่องใน EMNLP 2026 (การประชุมหลัก 3 เรื่อง และ Findings 3 เรื่อง)'
+    },
+    {
+      date:'2026-09', query:'EmbedGuard',
+      zh:'EmbedGuard 在线发表于 Neurocomputing',
+      zhtw:'EmbedGuard 線上發表於 Neurocomputing',
+      en:'EmbedGuard published online in Neurocomputing',
+      ja:'EmbedGuard が Neurocomputing にオンライン掲載',
+      ko:'EmbedGuard 논문이 Neurocomputing에 온라인 게재',
+      th:'บทความ EmbedGuard ตีพิมพ์ออนไลน์ใน Neurocomputing'
+    },
+    {
+      date:'2026-07', query:'IEEE SSE 2026',
+      zh:'3 篇合作论文发表于 IEEE SSE 2026',
+      zhtw:'3 篇合作論文發表於 IEEE SSE 2026',
+      en:'Three co-authored papers at IEEE SSE 2026',
+      ja:'共著論文3編を IEEE SSE 2026 で発表',
+      ko:'공동 연구 논문 3편이 IEEE SSE 2026에 게재',
+      th:'บทความวิจัยร่วม 3 เรื่องตีพิมพ์ใน IEEE SSE 2026'
+    },
+    {
+      date:'2026-05', query:'Towards Robust and Secure Embodied AI',
+      zh:'具身智能安全综述在线发表于 ACM Computing Surveys',
+      zhtw:'具身智慧安全綜述線上發表於 ACM Computing Surveys',
+      en:'Survey on embodied AI security published online in ACM Computing Surveys',
+      ja:'身体性 AI のセキュリティに関するサーベイ論文が ACM Computing Surveys にオンライン掲載',
+      ko:'체화 AI 보안에 관한 서베이 논문이 ACM Computing Surveys에 온라인 게재',
+      th:'บทความปริทัศน์ด้านความปลอดภัยของ Embodied AI ตีพิมพ์ออนไลน์ใน ACM Computing Surveys'
+    },
+    {
+      date:'2026-05', query:'ICASSP 2026',
+      zh:'5 篇合作论文发表于 IEEE ICASSP 2026',
+      zhtw:'5 篇合作論文發表於 IEEE ICASSP 2026',
+      en:'Five co-authored papers at IEEE ICASSP 2026',
+      ja:'共著論文5編を IEEE ICASSP 2026 で発表',
+      ko:'공동 연구 논문 5편이 IEEE ICASSP 2026에 게재',
+      th:'บทความวิจัยร่วม 5 เรื่องตีพิมพ์ใน IEEE ICASSP 2026'
+    },
+    {
+      date:'2026-04', query:'Findings of ACL 2026',
+      zh:'2 篇论文获 ACL 2026 Findings 录用',
+      zhtw:'2 篇論文獲 ACL 2026 Findings 錄用',
+      en:'Two papers accepted to Findings of ACL 2026',
+      ja:'論文2編が Findings of ACL 2026 に採択',
+      ko:'논문 2편이 Findings of ACL 2026에 게재 승인',
+      th:'บทความ 2 เรื่องได้รับการตอบรับใน Findings of ACL 2026'
+    },
+    {
+      date:'2025-11', query:'EMNLP 2025',
+      zh:'2 篇论文发表于 EMNLP 2025（主会 1 篇，Findings 1 篇）',
+      zhtw:'2 篇論文發表於 EMNLP 2025（主會 1 篇，Findings 1 篇）',
+      en:'Two papers at EMNLP 2025 (one in the main proceedings and one in Findings)',
+      ja:'EMNLP 2025 で論文2編を発表（本会議1編、Findings 1編）',
+      ko:'EMNLP 2025 논문 2편 게재 (본회의 1편, Findings 1편)',
+      th:'บทความ 2 เรื่องใน EMNLP 2025 (การประชุมหลัก 1 เรื่อง และ Findings 1 เรื่อง)'
+    }
+  ];
+  var total = window.PAPERS.journal.length + window.PAPERS.conference.length;
   var patentCopies = {};
   Object.keys(ui).forEach(function(lang){patentCopies[lang]=JSON.parse(JSON.stringify(window.PATENTS_FULL[lang]));});
   Object.keys(ui).forEach(function(lang){
@@ -60,7 +144,10 @@
     if(lang==='ja'){d.pubPreprintLabel='プレプリント・査読中論文';d.newsTitle='最近の活動';}
     if(lang==='ko'){d.pubPreprintLabel='프리프린트 및 심사 중 논문';d.newsTitle='최근 소식';}
     if(lang==='th'){d.pubPreprintLabel='บทความก่อนตีพิมพ์และบทความระหว่างพิจารณา';d.newsTitle='ข่าวล่าสุด';}
-    if(newsTitles[lang])d.news=window.RESUME.en.news.map(function(n,i){return Object.assign({},n,{title:newsTitles[lang][i],dateLabel:n.date});});
+    d.pi.summary = d.pi.summary.replace('{total}', total);
+    d.news = news.map(function (item) {
+      return {date:item.date, dateLabel:item.date.replace('-', '.'), title:item[lang], query:item.query, link:'#publications'};
+    });
     // Patent titles retain the Chinese originals / existing English translations.
     // Category membership and grant status always come from the same ordered list.
     window.PATENTS_FULL[lang].categories.forEach(function(c,i){c.title=L.patentCategories[i];});

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Wenpeng Xing</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="white-theme.css?v=residential-four">
+  <link rel="stylesheet" href="white-theme.css?v=20261224-publications">
 </head>
 <body>
   <a href="#content" class="skip-link lang-zh">跳至主内容</a>
@@ -41,16 +41,14 @@
   <nav class="quick-nav" id="quick-nav" aria-label="Quick jump to section"></nav>
 
   <main id="content">
-    <section id="news" class="section">
-      <div class="container">
-        <h2 id="news-title"></h2>
-        <div class="news-list" id="news-list"></div>
-      </div>
-    </section>
-
     <section id="pi-info" class="section section-pi-profile">
       <div class="container">
         <div class="highlights-content" id="pi-detail-content"></div>
+        <section id="news" aria-labelledby="news-title">
+          <h2 id="news-title"></h2>
+          <div class="news-list" id="news-list"></div>
+        </section>
+        <div id="experience" class="pi-profile-details"></div>
       </div>
     </section>
 
@@ -77,7 +75,10 @@
         <p id="pub-author-note">* 共同第一作者；† 通讯作者。</p>
         <div class="publication-tools">
           <input id="paper-search" type="search" aria-label="Search publications" placeholder="搜索论文 / Search publications">
-          <span id="paper-count" aria-live="polite"></span>
+          <div class="paper-results">
+            <span id="paper-count" aria-live="polite"></span>
+            <button id="paper-reset" type="button" hidden></button>
+          </div>
         </div>
         <div class="papers-layout">
           <section class="paper-panel">
@@ -119,14 +120,14 @@
   <script src="site-paths.js"></script>
   <script src="content.js"></script>
   <script src="papers.js"></script>
-  <script src="publications-cv.js?v=20261207-tnnls"></script>
-  <script src="author-role-audit.js?v=20261207-final-authors"></script>
-  <script src="publication-details.js?v=20261207-final-authors"></script>
-  <script src="publication-metrics.js?v=20261214-mir"></script>
+  <script src="publications-cv.js?v=20261224-publications"></script>
+  <script src="author-role-audit.js?v=20261224-publications"></script>
+  <script src="publication-details.js?v=20261224-publications"></script>
+  <script src="publication-metrics.js?v=20261224-publications"></script>
   <script src="iclr-2027.js"></script>
-  <script src="personal-content.js?v=20261224-iclr-news"></script>
-  <script src="profile-locales.js?v=20261224-iclr-news"></script>
-  <script src="script.js?v=residential-four"></script>
-  <script src="publication-search.js"></script>
+  <script src="personal-content.js?v=20261224-publications"></script>
+  <script src="profile-locales.js?v=20261224-publications"></script>
+  <script src="script.js?v=20261224-publications"></script>
+  <script src="publication-search.js?v=20261224-publications"></script>
 </body>
 </html>

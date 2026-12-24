@@ -78,6 +78,26 @@
     "roleEvidence": "not_explicit"
   },
   {
+    "match": "EmbedGuard: Hierarchical concept detection and embedding steering for safe text-to-image generation",
+    "names": [
+      "Yixiang Pan",
+      "Zhouyan He",
+      "Ting Luo",
+      "Wenpeng Xing",
+      "Yufeng Li",
+      "Meng Han"
+    ],
+    "equal": [],
+    "corresponding": [
+      "Ting Luo"
+    ],
+    "authors": "Yixiang Pan, Zhouyan He, Ting Luo†, Wenpeng Xing, Yufeng Li, Meng Han",
+    "authorSource": "https://www.sciencedirect.com/science/article/pii/S0925231226026603",
+    "authorEvidence": "publisher_metadata",
+    "roleSource": "https://api.openalex.org/works/https://doi.org/10.1016/j.neucom.2026.135262",
+    "roleEvidence": "openalex_corresponding_author"
+  },
+  {
     "match": "Dynamic Communication and Perception of Cyber Risk: Evidence from Big Data in Media",
     "names": [
       "Wei Xu",
@@ -624,6 +644,104 @@
     "authorEvidence": "publisher_deposit",
     "roleSource": "https://lory7c.github.io/files/zkfpe.pdf",
     "roleEvidence": "not_explicit"
+  },
+  {
+    "match": "EverTracer: Hunting Stolen Large Language Models via Stealthy and Robust Probabilistic Fingerprint",
+    "names": [
+      "Zhenhua Xu",
+      "Meng Han",
+      "Wenpeng Xing"
+    ],
+    "equal": [],
+    "corresponding": [
+      "Meng Han"
+    ],
+    "authors": "Zhenhua Xu, Meng Han†, Wenpeng Xing",
+    "authorSource": "https://aclanthology.org/2025.emnlp-main.358/",
+    "authorEvidence": "publisher_metadata",
+    "roleSource": "https://aclanthology.org/2025.emnlp-main.358.pdf",
+    "roleEvidence": "published_pdf"
+  },
+  {
+    "match": "PREE: Towards Harmless and Adaptive Fingerprint Editing in Large Language Models via Knowledge Prefix Enhancement",
+    "names": [
+      "Xubin Yue",
+      "Zhenhua Xu",
+      "Wenpeng Xing",
+      "Jiahui Yu",
+      "Mohan Li",
+      "Meng Han"
+    ],
+    "equal": [
+      "Xubin Yue",
+      "Zhenhua Xu"
+    ],
+    "corresponding": [
+      "Meng Han"
+    ],
+    "authors": "Xubin Yue*, Zhenhua Xu*, Wenpeng Xing, Jiahui Yu, Mohan Li, Meng Han†",
+    "authorSource": "https://aclanthology.org/2025.findings-emnlp.204/",
+    "authorEvidence": "publisher_metadata",
+    "roleSource": "https://aclanthology.org/2025.findings-emnlp.204.pdf",
+    "roleEvidence": "published_pdf"
+  },
+  {
+    "match": "UniTrust: A Context-Aware Trust Hypercube for Decentralized Reputation Management",
+    "names": [
+      "Zhiguo Ma",
+      "Borui Yu",
+      "Wenpeng Xing",
+      "Changting Lin",
+      "Yourong Chen",
+      "Liyuan Liu",
+      "Meng Han"
+    ],
+    "equal": [],
+    "corresponding": [],
+    "authors": "Zhiguo Ma, Borui Yu, Wenpeng Xing, Changting Lin, Yourong Chen, Liyuan Liu, Meng Han",
+    "authorSource": "https://ieeexplore.ieee.org/document/11664940/",
+    "authorEvidence": "publisher_metadata",
+    "roleSource": null,
+    "roleEvidence": "not_verified"
+  },
+  {
+    "match": "A Signature-Authenticated Trust Evaluation Framework for Multi-Source Off-Chain Data Aggregation",
+    "names": [
+      "Meng Han",
+      "Zhi Zhang",
+      "Yiqun Zheng",
+      "Keyang He",
+      "Wenpeng Xing",
+      "Yifeng Zhang",
+      "Changting Lin",
+      "Yourong Chen"
+    ],
+    "equal": [],
+    "corresponding": [],
+    "authors": "Meng Han, Zhi Zhang, Yiqun Zheng, Keyang He, Wenpeng Xing, Yifeng Zhang, Changting Lin, Yourong Chen",
+    "authorSource": "https://ieeexplore.ieee.org/document/11664938/",
+    "authorEvidence": "publisher_metadata",
+    "roleSource": null,
+    "roleEvidence": "not_verified"
+  },
+  {
+    "match": "CTAG: Context-Aware Trust Graph Algebra for Multi-Level Trust Evaluation in Heterogeneous On-Chain Social Networks",
+    "names": [
+      "Zhiguo Ma",
+      "Enqi Cai",
+      "Wenpeng Xing",
+      "Mingyuan Yan",
+      "Liyuan Liu",
+      "Meng Han",
+      "Yourong Chen"
+    ],
+    "equal": [],
+    "corresponding": [],
+    "authors": "Zhiguo Ma, Enqi Cai, Wenpeng Xing, Mingyuan Yan, Liyuan Liu, Meng Han, Yourong Chen",
+    "authorSource": "https://ieeexplore.ieee.org/document/11664978/",
+    "authorEvidence": "publisher_metadata",
+    "roleSource": null,
+    "roleEvidence": "not_verified"
   },
   {
     "match": "From Refusal to Developmental Alignment: Reimagining Safety for Children and Adolescents in Large Language Models",

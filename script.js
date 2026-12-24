@@ -64,7 +64,8 @@
   function renderNav(nav) {
     var el = document.getElementById('main-nav');
     if (!el || !nav) return;
-    var piLead = nav.piLead ? '<li><a href="#pi-info">' + nav.piLead + '</a></li>' : '';
+    var piLead = '<li><a href="#news">' + nav.news + '</a></li>' +
+      '<li><a href="#experience">' + nav.piLead + '</a></li>';
     var blogHref = blogHubHref();
     var html = '<ul>' + piLead + '<li><a href="#research">' + nav.research + '</a></li><li><a href="#publications">' + nav.papers + '</a></li><li><a href="#patents">' + nav.patents + '</a></li><li><a href="' + blogHref + '">' + nav.blogs + '</a></li><li><a href="#contact">' + nav.contact + '</a></li></ul>';
     el.innerHTML = html;
@@ -75,7 +76,8 @@
     if (!el || !nav) return;
     var blogHref = blogHubHref();
     var links = [
-      { href: '#pi-info', label: nav.piLead || '' },
+      { href: '#news', label: nav.news },
+      { href: '#experience', label: nav.piLead },
       { href: '#research', label: nav.research },
       { href: '#publications', label: nav.papers },
       { href: '#patents', label: nav.patents },
@@ -484,7 +486,8 @@
       return '<span class="paper-metric">' + escapeHtml(label) + '</span>';
     }).join('');
     metrics = roles.map(function (role) { return '<span class="paper-metric paper-contribution">' + escapeHtml(role) + '</span>'; }).join('') + metrics;
-    return '<article class="paper-card"><span class="entry-number">[' + number + ']</span><div class="paper-entry-content"><span class="paper-card-title">' + citation + '</span>' + (metrics ? '<div class="paper-metrics">' + metrics + '</div>' : '') + '</div></article>';
+    var venue = (item.venue || '') + ' ' + (item.year || '');
+    return '<article class="paper-card" data-venue="' + escapeHtml(venue) + '"><span class="entry-number">[' + number + ']</span><div class="paper-entry-content"><span class="paper-card-title">' + citation + '</span>' + (metrics ? '<div class="paper-metrics">' + metrics + '</div>' : '') + '</div></article>';
   }
 
   function renderPapers(lang) {
@@ -536,8 +539,10 @@
 
   function renderPiDetail(pi, lang, sectionHeading) {
     var el = document.getElementById('pi-detail-content');
-    if (!el) return;
+    var experience = document.getElementById('experience');
+    if (!el || !experience) return;
     if (!pi || !pi.name) {
+      experience.innerHTML = '';
       el.innerHTML = '';
       return;
     }
@@ -570,7 +575,8 @@
       });
       html += '<p class="pi-summary">' + summaryHtml + '</p>';
     }
-    html += '</div></div><div class="pi-profile-details">';
+    el.innerHTML = html + '</div></div>';
+    html = '';
 
     if (pi.workExperience && pi.workExperience.length) {
       html += '<div class="research-block pi-exp-block"><div class="pi-work-heading"><h4 class="research-block-title">' + escapeHtml(L.work) + '</h4>' + institutions + '</div><ul class="pi-timeline">';
@@ -605,8 +611,7 @@
       html += '</ul></div>';
     }
 
-    html += '</div>';
-    el.innerHTML = html;
+    experience.innerHTML = html;
   }
 
   function hashCode(s) {
@@ -675,7 +680,8 @@
     if (!el || !news || !news.length) return;
     var html = '';
     news.forEach(function (n) {
-      html += '<article class="news-item"><time datetime="' + n.date + '">' + n.dateLabel + '</time><h3>' + (n.link ? '<a href="' + n.link + '">' + n.title + '</a>' : n.title) + '</h3></article>';
+      html += '<article class="news-item"><time datetime="' + n.date + '">' + n.dateLabel + '</time>' +
+        '<h3><a href="' + n.link + '" data-query="' + escapeHtml(n.query) + '">' + escapeHtml(n.title) + '</a></h3></article>';
     });
     el.innerHTML = html;
   }
@@ -888,11 +894,10 @@
         nav.classList.toggle('is-open');
       });
       /* 手机端：点击导航链接后关闭菜单 */
-      nav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          nav.classList.remove('is-open');
-          toggle.setAttribute('aria-expanded', 'false');
-        });
+      nav.addEventListener('click', function (event) {
+        if (!event.target.closest('a')) return;
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
       });
     }
 

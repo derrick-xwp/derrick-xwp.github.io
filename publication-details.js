@@ -1,5 +1,5 @@
 /* Publication metadata checked against publisher deposits, proceedings and archives.
- * Checked 2026-12-07. Author names and contribution markers are preserved.
+ * Updated 2026-12-24. Author names and contribution markers are preserved.
  */
 (function () {
   'use strict';
@@ -62,6 +62,21 @@
     "url": "https://doi.org/10.1109/TIP.2022.3205745",
     "volume": "31",
     "pages": "6109–6123"
+  },
+  {
+    "match": "EmbedGuard: Hierarchical concept detection and embedding steering for safe text-to-image generation",
+    "kind": "journal",
+    "year": 2027,
+    "venue": "Neurocomputing",
+    "status": "published",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0925231226026603",
+      "https://api.crossref.org/works/10.1016/j.neucom.2026.135262"
+    ],
+    "doi": "10.1016/j.neucom.2026.135262",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0925231226026603",
+    "volume": "708",
+    "article": "135262"
   },
   {
     "match": "Dynamic Communication and Perception of Cyber Risk: Evidence from Big Data in Media",
@@ -448,6 +463,81 @@
     "url": "https://doi.org/10.1145/3833142.3833188",
     "pages": "187–193",
     "location": "Hangzhou, China"
+  },
+  {
+    "match": "EverTracer: Hunting Stolen Large Language Models via Stealthy and Robust Probabilistic Fingerprint",
+    "kind": "conference",
+    "year": 2025,
+    "venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing",
+    "status": "published",
+    "sources": [
+      "https://aclanthology.org/2025.emnlp-main.358/",
+      "https://api.crossref.org/works/10.18653/v1/2025.emnlp-main.358"
+    ],
+    "doi": "10.18653/v1/2025.emnlp-main.358",
+    "url": "https://aclanthology.org/2025.emnlp-main.358/",
+    "pages": "7008–7031",
+    "location": "Suzhou, China"
+  },
+  {
+    "match": "PREE: Towards Harmless and Adaptive Fingerprint Editing in Large Language Models via Knowledge Prefix Enhancement",
+    "kind": "conference",
+    "year": 2025,
+    "venue": "Findings of the Association for Computational Linguistics: EMNLP 2025",
+    "status": "published",
+    "sources": [
+      "https://aclanthology.org/2025.findings-emnlp.204/",
+      "https://api.crossref.org/works/10.18653/v1/2025.findings-emnlp.204"
+    ],
+    "doi": "10.18653/v1/2025.findings-emnlp.204",
+    "url": "https://aclanthology.org/2025.findings-emnlp.204/",
+    "pages": "3794–3804",
+    "location": "Suzhou, China"
+  },
+  {
+    "match": "UniTrust: A Context-Aware Trust Hypercube for Decentralized Reputation Management",
+    "kind": "conference",
+    "year": 2026,
+    "venue": "IEEE International Conference on Software Services Engineering (SSE)",
+    "status": "published",
+    "sources": [
+      "https://ieeexplore.ieee.org/document/11664940/",
+      "https://api.crossref.org/works/10.1109/SSE72781.2026.00019"
+    ],
+    "doi": "10.1109/SSE72781.2026.00019",
+    "url": "https://ieeexplore.ieee.org/document/11664940/",
+    "location": "Sydney, Australia",
+    "pages": "89–98"
+  },
+  {
+    "match": "A Signature-Authenticated Trust Evaluation Framework for Multi-Source Off-Chain Data Aggregation",
+    "kind": "conference",
+    "year": 2026,
+    "venue": "IEEE International Conference on Software Services Engineering (SSE)",
+    "status": "published",
+    "sources": [
+      "https://ieeexplore.ieee.org/document/11664938/",
+      "https://api.crossref.org/works/10.1109/SSE72781.2026.00020"
+    ],
+    "doi": "10.1109/SSE72781.2026.00020",
+    "url": "https://ieeexplore.ieee.org/document/11664938/",
+    "location": "Sydney, Australia",
+    "pages": "99–109"
+  },
+  {
+    "match": "CTAG: Context-Aware Trust Graph Algebra for Multi-Level Trust Evaluation in Heterogeneous On-Chain Social Networks",
+    "kind": "conference",
+    "year": 2026,
+    "venue": "IEEE International Conference on Software Services Engineering (SSE)",
+    "status": "published",
+    "sources": [
+      "https://ieeexplore.ieee.org/document/11664978/",
+      "https://api.crossref.org/works/10.1109/SSE72781.2026.00021"
+    ],
+    "doi": "10.1109/SSE72781.2026.00021",
+    "url": "https://ieeexplore.ieee.org/document/11664978/",
+    "location": "Sydney, Australia",
+    "pages": "110–119"
   },
   {
     "match": "From Refusal to Developmental Alignment: Reimagining Safety for Children and Adolescents in Large Language Models",

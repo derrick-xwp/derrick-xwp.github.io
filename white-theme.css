@@ -177,9 +177,66 @@ main > .section > .container { padding-top:28px; border-top:1px solid #aeb4bb; }
 .patent-entry-content .patent-card-status { display:inline; margin-right:8px; }
 .patent-card-badges { flex:0 0 70px; min-width:70px; }
 .patent-card-status { background:transparent; padding:0; }
-.news-item { padding:14px 0; border:0; border-bottom:1px solid #e7ebef; }
-.news-item h3 { margin:4px 0; }
-.news-item p { margin:0; }
+/* News sits between the introduction and experience, aligned with both. */
+#news, #experience { scroll-margin-top:96px; }
+#news {
+  margin-top:26px;
+  padding:18px 0 14px;
+  background:#edf4fa;
+  margin-inline:calc(-1 * var(--page-gutter));
+  padding-inline:var(--page-gutter);
+  border-top:1px solid #b9cbd9;
+}
+#news-title { margin:0 0 8px; line-height:1.5; }
+#news-list { gap:0; }
+.news-item {
+  display:grid;
+  grid-template-columns:6em minmax(0,1fr);
+  align-items:baseline;
+  gap:12px;
+  padding:7px 0;
+  line-height:1.45;
+  background:transparent;
+  border:0;
+  border-top:1px solid #d3e0ea;
+}
+.news-item time { margin:0; font-variant-numeric:tabular-nums; }
+.news-item h3 { margin:0; font-weight:400!important; overflow-wrap:anywhere; text-wrap:pretty; }
+.news-item h3 a:hover, .news-item h3 a:focus-visible { text-decoration:underline; text-underline-offset:3px; }
+#experience > .pi-exp-block:first-child { margin-top:0; }
+.paper-results { display:flex; align-items:center; gap:14px; }
+.paper-results:has(#paper-reset[hidden]) { display:none; }
+#paper-reset { padding:4px 10px; font:inherit; cursor:pointer; background:#fff; border:1px solid #b9cbd9; border-radius:3px; }
+#paper-reset:hover, #paper-reset:focus-visible { background:#edf4fa; }
+.paper-card-title a { overflow-wrap:anywhere; }
+@media (min-width:769px) {
+  .site-header .main-nav ul { gap:clamp(3px,1vw,13px); }
+  .site-header .main-nav a { padding-inline:6px; }
+}
+@media (min-width:769px) and (max-width:1000px) {
+  .header-inner, .header-right { gap:8px; }
+  .site-header .main-nav ul { gap:4px; }
+  .site-header .main-nav a { padding-inline:3px; }
+}
+@media (min-width:769px) and (max-width:850px) {
+  .header-inner { padding-inline:12px; }
+  .site-header .main-nav ul { gap:0; }
+  .lang-select { padding-inline:8px 22px; }
+  html[lang="en"] .personal-wordmark span { display:none; }
+}
+@media (max-width:399px) {
+  .header-inner { gap:6px; }
+  .personal-wordmark span { margin-left:6px; }
+  .lang-select { padding-inline:8px 20px; }
+}
+@media (max-width:359px) {
+  .personal-wordmark span { display:none; }
+}
+@media (max-width:768px) {
+  #news, #experience { scroll-margin-top:145px; }
+  #news { margin-top:22px; padding-block:14px 10px; }
+  .news-item { grid-template-columns:4em minmax(0,1fr); gap:8px; padding-block:9px; }
+}
 .site-footer { background:#fff; padding:24px 0; }
 /* Photo and work experience share the top row; all following sections span the page. */
 :root { --profile-column:230px; --column-gap:32px; --page-gutter:24px; }
@@ -198,7 +255,7 @@ main > .section:not(#pi-info) > .container::before { content:''; position:absolu
   .profile-institutions { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 18px; }
 }
 @media(max-width:768px) {
-  main#content { padding-top:128px; }
+  main#content { padding-top:62px; }
   main > .section, #contact { scroll-margin-top:145px; }
   .hero { padding-top:135px; }
   .pi-profile-layout { grid-template-columns:1fr; text-align:left; justify-items:start; gap:24px; }

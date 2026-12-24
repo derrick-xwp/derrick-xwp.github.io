@@ -22,6 +22,7 @@
       paper('W. Xing, M. Li, M. Li, M. Han','Towards Robust and Secure Embodied AI: A Survey on Vulnerabilities and Attacks','ACM Computing Surveys',2026),
       paper('W. Xing, J. Chen, Y. Guo','Robust Local Light Field Synthesis via Occlusion-aware Sampling and Deep Visual Feature Fusion','Machine Intelligence Research, 20, 408–420',2023),
       paper('W. Xing, J. Chen, Z. Yang, Q. Wang, Y. Guo','Scale-Consistent Fusion: from Heterogeneous Local Sampling to Global Immersive Rendering','IEEE Transactions on Image Processing, 31: 6109–6123',2022),
+      paper('Y. Pan, Z. He, T. Luo†, W. Xing, Y. Li, M. Han','EmbedGuard: Hierarchical concept detection and embedding steering for safe text-to-image generation','Neurocomputing',2027),
       paper('W. Xu, F. Murphy, X. Xu, W. Xing','Dynamic Communication and Perception of Cyber Risk: Evidence from Big Data in Media','Computers in Human Behavior, 122, 106851',2021),
       paper('Z. Xu, M. Han, X. Yue, W. Xing','InSty: A Robust Multi-Level Cross-Granularity Fingerprint Embedding Algorithm for Multi-Turn Dialogue in Large Language Models','SCIENTIA SINICA Informationis'),
       paper('Z. Wang, Y. Chen, Y. Yao, M. Han, W. Xing, M. Li','IDCNet: Image Decomposition and Cross-view Distillation for Generalizable Deepfake Detection','IEEE Transactions on Information Forensics and Security')
@@ -50,7 +51,12 @@
       paper('Z. Wang, Z. Xu, M. Li, X. Cheng, W. Xing, C. Hu, Z. Chen, M. Han','SRAF: Stealthy and Robust Adversarial Fingerprint for Copyright Verification of Large Language Models','EMNLP',2026),
       paper('Y. Gong, B. Yang, Z. Zhang, Y. Qin, W. Xing, C. Lin, M. Han, Z. Qiao, X. Luo','DECENT: Distribution-aware Prototypical Calibration with Fine-grained Voting for VLM Misclassification Detection','EMNLP',2026),
       paper('X. Yue, Z. Xu, Z. Wang, M. Li, Z. Zhou, W. Xing, D. Kong, M. Han','TTS-Guard: Black-Box Ownership Verification of Text-to-Speech Models via Adaptive Adversarial Speaker-Pair Fingerprints','Findings of EMNLP',2026),
-      paper('Z. Ma, Z. Yu, W. Xing, Y. Chen, M. Han','ZK-FPE: Blockchain-Verifiable Model Fingerprinting with Zero-Knowledge Privacy for Ownership Attribution','ACM TURC',2026)
+      paper('Z. Ma, Z. Yu, W. Xing, Y. Chen, M. Han','ZK-FPE: Blockchain-Verifiable Model Fingerprinting with Zero-Knowledge Privacy for Ownership Attribution','ACM TURC',2026),
+      paper('Z. Xu, M. Han†, W. Xing','EverTracer: Hunting Stolen Large Language Models via Stealthy and Robust Probabilistic Fingerprint','EMNLP',2025),
+      paper('X. Yue*, Z. Xu*, W. Xing, J. Yu, M. Li, M. Han†','PREE: Towards Harmless and Adaptive Fingerprint Editing in Large Language Models via Knowledge Prefix Enhancement','Findings of EMNLP',2025),
+      paper('Z. Ma, B. Yu, W. Xing, C. Lin, Y. Chen, L. Liu, M. Han','UniTrust: A Context-Aware Trust Hypercube for Decentralized Reputation Management','IEEE SSE',2026),
+      paper('M. Han, Z. Zhang, Y. Zheng, K. He, W. Xing, Y. Zhang, C. Lin, Y. Chen','A Signature-Authenticated Trust Evaluation Framework for Multi-Source Off-Chain Data Aggregation','IEEE SSE',2026),
+      paper('Z. Ma, E. Cai, W. Xing, M. Yan, L. Liu, M. Han, Y. Chen','CTAG: Context-Aware Trust Graph Algebra for Multi-Level Trust Evaluation in Heterogeneous On-Chain Social Networks','IEEE SSE',2026)
     ],
     preprints:[
       paper('W. Xing*, L. Wei*, E. Cai*, J. Chen*, M. Li, C. Lin, M. Han','From Refusal to Developmental Alignment: Reimagining Safety for Children and Adolescents in Large Language Models','Preprint / under review',2025),
