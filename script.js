@@ -178,7 +178,18 @@
       }
     }
     var newsTitle = document.getElementById('news-title');
-    if (newsTitle && d.newsTitle) newsTitle.textContent = d.newsTitle;
+    if (newsTitle && d.newsTitle) {
+      var parts = lang === 'zh' || lang === 'zhtw' ? Array.from(d.newsTitle) : [d.newsTitle];
+      newsTitle.setAttribute('aria-label', d.newsTitle);
+      newsTitle.textContent = '';
+      parts.forEach(function (part, i) {
+        var span = document.createElement('span');
+        span.textContent = part;
+        span.setAttribute('aria-hidden', 'true');
+        span.style.setProperty('--part', i);
+        newsTitle.appendChild(span);
+      });
+    }
     var pubTitle = document.getElementById('pub-title');
     if (pubTitle && d.pubTitle) pubTitle.textContent = d.pubTitle;
     document.getElementById('pub-author-note').textContent = L.authorNote;
@@ -867,6 +878,16 @@
       setLang(currentLang);
     } else {
       setLang('zh');
+    }
+
+    var heading = document.getElementById('news-title');
+    if (heading && 'IntersectionObserver' in window) {
+      var headingObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          heading.classList.toggle('in-view', entry.isIntersecting && entry.intersectionRatio >= 0.5);
+        });
+      }, {threshold: 0.5});
+      headingObserver.observe(heading);
     }
 
     var langSelect = document.getElementById('lang-select');

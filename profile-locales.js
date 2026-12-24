@@ -47,15 +47,6 @@
       th:'บทความวิจัยร่วม 2 เรื่องได้รับการตอบรับจาก ICLR 2027'
     },
     {
-      date:'2026-12', query:'Latent Fusion Jailbreak',
-      zh:'Latent Fusion Jailbreak 被 IEEE TNNLS 接收',
-      zhtw:'Latent Fusion Jailbreak 獲 IEEE TNNLS 錄用',
-      en:'Latent Fusion Jailbreak accepted by IEEE TNNLS',
-      ja:'Latent Fusion Jailbreak が IEEE TNNLS に採択',
-      ko:'Latent Fusion Jailbreak 논문이 IEEE TNNLS에 게재 승인',
-      th:'บทความ Latent Fusion Jailbreak ได้รับการตอบรับจาก IEEE TNNLS'
-    },
-    {
       date:'2026-10', query:'EMNLP 2026',
       zh:'6 篇论文发表于 EMNLP 2026（主会 3 篇，Findings 3 篇）',
       zhtw:'6 篇論文發表於 EMNLP 2026（主會 3 篇，Findings 3 篇）',
@@ -65,15 +56,6 @@
       th:'บทความ 6 เรื่องใน EMNLP 2026 (การประชุมหลัก 3 เรื่อง และ Findings 3 เรื่อง)'
     },
     {
-      date:'2026-09', query:'EmbedGuard',
-      zh:'EmbedGuard 在线发表于 Neurocomputing',
-      zhtw:'EmbedGuard 線上發表於 Neurocomputing',
-      en:'EmbedGuard published online in Neurocomputing',
-      ja:'EmbedGuard が Neurocomputing にオンライン掲載',
-      ko:'EmbedGuard 논문이 Neurocomputing에 온라인 게재',
-      th:'บทความ EmbedGuard ตีพิมพ์ออนไลน์ใน Neurocomputing'
-    },
-    {
       date:'2026-07', query:'IEEE SSE 2026',
       zh:'3 篇合作论文发表于 IEEE SSE 2026',
       zhtw:'3 篇合作論文發表於 IEEE SSE 2026',
@@ -81,15 +63,6 @@
       ja:'共著論文3編を IEEE SSE 2026 で発表',
       ko:'공동 연구 논문 3편이 IEEE SSE 2026에 게재',
       th:'บทความวิจัยร่วม 3 เรื่องตีพิมพ์ใน IEEE SSE 2026'
-    },
-    {
-      date:'2026-05', query:'Towards Robust and Secure Embodied AI',
-      zh:'具身智能安全综述在线发表于 ACM Computing Surveys',
-      zhtw:'具身智慧安全綜述線上發表於 ACM Computing Surveys',
-      en:'Survey on embodied AI security published online in ACM Computing Surveys',
-      ja:'身体性 AI のセキュリティに関するサーベイ論文が ACM Computing Surveys にオンライン掲載',
-      ko:'체화 AI 보안에 관한 서베이 논문이 ACM Computing Surveys에 온라인 게재',
-      th:'บทความปริทัศน์ด้านความปลอดภัยของ Embodied AI ตีพิมพ์ออนไลน์ใน ACM Computing Surveys'
     },
     {
       date:'2026-05', query:'ICASSP 2026',
@@ -119,7 +92,16 @@
       th:'บทความ 2 เรื่องใน EMNLP 2025 (การประชุมหลัก 1 เรื่อง และ Findings 1 เรื่อง)'
     }
   ];
-  var total = window.PAPERS.journal.length + window.PAPERS.conference.length;
+  // Only announce groups of at least two published or accepted papers.
+  // Use the same venue and year as the paper cards, including Findings.
+  var published = window.PAPERS.journal.concat(window.PAPERS.conference);
+  news = news.filter(function (item) {
+    return published.filter(function (paper) {
+      var venue = paper.venue + ' ' + paper.year;
+      return venue === item.query || venue === 'Findings of ' + item.query;
+    }).length > 1;
+  });
+  var total = published.length;
   var patentCopies = {};
   Object.keys(ui).forEach(function(lang){patentCopies[lang]=JSON.parse(JSON.stringify(window.PATENTS_FULL[lang]));});
   Object.keys(ui).forEach(function(lang){

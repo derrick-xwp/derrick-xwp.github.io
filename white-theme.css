@@ -188,6 +188,16 @@ main > .section > .container { padding-top:28px; border-top:1px solid #aeb4bb; }
   border-top:1px solid #b9cbd9;
 }
 #news-title { margin:0 0 8px; line-height:1.5; }
+@media (prefers-reduced-motion: no-preference) {
+  #news-title.in-view > span {
+    display:inline-block;
+    animation:news-title-lift 2.1s ease-in-out calc(120ms * var(--part)) 2;
+  }
+  @keyframes news-title-lift {
+    0%, 32%, 100% { transform:translateY(0); }
+    16% { transform:translateY(-.2em); }
+  }
+}
 #news-list { gap:0; }
 .news-item {
   display:grid;
