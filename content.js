@@ -378,8 +378,7 @@ window.RESUME = {
       avatar: '',
       gender: 'male',
       workExperience: [
-        { period: '2024年7月 — 至今', position: '博士后研究员，数智融合研究中心研究主任', organization: '浙江大学滨江研究院', location: '杭州，中国' },
-        { period: '2017年7月 — 2019年8月', position: '驻地工程师', organization: '中国建筑总公司', location: '木尔坦，巴基斯坦', description: '一带一路基础设施建设项目' }
+        { period: '2024年7月 — 至今', position: '博士后研究员，数智融合研究中心研究主任', organization: '浙江大学滨江研究院', location: '杭州，中国' }
       ],
       education: [
         { period: '2020年8月 — 2024年6月', degree: '计算机科学博士', institution: '香港浸会大学（QS #244）', location: '香港', supervisor: '导师：陈杰博士' },
@@ -578,8 +577,7 @@ window.RESUME = {
       avatar: '',
       gender: 'male',
       workExperience: [
-        { period: '2024年7月 — 至今', position: '博士後研究員，數智融合研究中心研究主任', organization: '浙江大學濱江研究院', location: '杭州，中國' },
-        { period: '2017年7月 — 2019年8月', position: '駐地工程師', organization: '中國建築工程總公司', location: '木爾坦，巴基斯坦', description: '一帶一路基礎設施建設項目' }
+        { period: '2024年7月 — 至今', position: '博士後研究員，數智融合研究中心研究主任', organization: '浙江大學濱江研究院', location: '杭州，中國' }
       ],
       education: [
         { period: '2020年8月 — 2024年6月', degree: '電腦科學博士', institution: '香港浸會大學（QS #244）', location: '香港', supervisor: '導師：陳杰博士' },
@@ -742,8 +740,7 @@ window.RESUME = {
       avatar: '',
       gender: 'male',
       workExperience: [
-        { period: 'July 2024 — Present', position: 'Postdoctoral researcher, Research Head of Intelligence Fusion Research Center', organization: 'Binjiang Institute of Zhejiang University', location: 'Hangzhou, China' },
-        { period: 'July 2017 — Aug 2019', position: 'Resident engineer', organization: 'China State Construction Engineering Corporation', location: 'Multan, Pakistan', description: 'Belt and Road infrastructure project' }
+        { period: 'July 2024 — Present', position: 'Postdoctoral researcher, Research Head of Intelligence Fusion Research Center', organization: 'Binjiang Institute of Zhejiang University', location: 'Hangzhou, China' }
       ],
       education: [
         { period: 'Aug 2020 — June 2024', degree: 'Ph.D. in Computer Science', institution: 'Hong Kong Baptist University (QS #244)', location: 'Hong Kong', supervisor: 'Supervisor: Dr. Jie Chen' },
@@ -920,8 +917,7 @@ window.RESUME = {
       avatar: '',
       gender: 'male',
       workExperience: [
-        { period: '2024年7月 — 現在', position: 'ポストドクター研究員、数智融合研究中心研究主任', organization: '浙江大学濱江研究院', location: '杭州、中国' },
-        { period: '2017年7月 — 2019年8月', position: '常駐エンジニア', organization: '中国建築工程総公司', location: 'ムルタン、パキスタン', description: '一帯一路インフラプロジェクト' }
+        { period: '2024年7月 — 現在', position: 'ポストドクター研究員、数智融合研究中心研究主任', organization: '浙江大学濱江研究院', location: '杭州、中国' }
       ],
       education: [
         { period: '2020年8月 — 2024年6月', degree: 'コンピュータサイエンス博士', institution: '香港浸会大学（QS #244）', location: '香港', supervisor: '指導教員：陳杰博士' },
@@ -1098,8 +1094,7 @@ window.RESUME = {
       avatar: '',
       gender: 'male',
       workExperience: [
-        { period: '2024년 7월 — 현재', position: '박사후연구원, 수지융합연구센터 연구 책임', organization: '저장대학 빈장연구원', location: '항저우, 중국' },
-        { period: '2017년 7월 — 2019년 8월', position: '주재 엔지니어', organization: '중국건축공정총공사', location: '물탄, 파키스탄', description: '일대일로 인프라 프로젝트' }
+        { period: '2024년 7월 — 현재', position: '박사후연구원, 수지융합연구센터 연구 책임', organization: '저장대학 빈장연구원', location: '항저우, 중국' }
       ],
       education: [
         { period: '2020년 8월 — 2024년 6월', degree: '컴퓨터과학 박사', institution: '홍콩 침회대학교 (QS #244)', location: '홍콩', supervisor: '지도교수: 천제 박사' },
@@ -1276,8 +1271,7 @@ window.RESUME = {
       avatar: '',
       gender: 'male',
       workExperience: [
-        { period: 'ก.ค. 2024 — ปัจจุบัน', position: 'นักวิจัยหลังปริญญาเอก หัวหน้าการวิจัย IFRC', organization: 'Binjiang Institute of Zhejiang University', location: 'หางโจว จีน' },
-        { period: 'ก.ค. 2017 — ส.ค. 2019', position: 'วิศวกรประจำสถานที่', organization: 'China State Construction Engineering Corporation', location: 'มุลตาน ปากีสถาน', description: 'โครงการโครงสร้างพื้นฐาน Belt and Road' }
+        { period: 'ก.ค. 2024 — ปัจจุบัน', position: 'นักวิจัยหลังปริญญาเอก หัวหน้าการวิจัย IFRC', organization: 'Binjiang Institute of Zhejiang University', location: 'หางโจว จีน' }
       ],
       education: [
         { period: 'ส.ค. 2020 — มิ.ย. 2024', degree: 'ปริญญาเอกสาขาวิทยาการคอมพิวเตอร์', institution: 'Hong Kong Baptist University (QS #244)', location: 'ฮ่องกง', supervisor: 'อาจารย์ที่ปรึกษา: ดร. Jie Chen' },

@@ -41,7 +41,6 @@
     var d = window.RESUME && (window.RESUME[lang] || window.RESUME.en);
     if (d) {
       renderNav(d.nav);
-      renderQuickNav(d.nav);
       renderStaticStrings(d, lang);
     }
     if (window.RESUME) renderDynamicContent(lang);
@@ -62,31 +61,24 @@
   }
 
   function renderNav(nav) {
-    var el = document.getElementById('main-nav');
-    if (!el || !nav) return;
-    var piLead = '<li><a href="#news">' + nav.news + '</a></li>' +
-      '<li><a href="#experience">' + nav.piLead + '</a></li>';
-    var blogHref = blogHubHref();
-    var html = '<ul>' + piLead + '<li><a href="#research">' + nav.research + '</a></li><li><a href="#publications">' + nav.papers + '</a></li><li><a href="#patents">' + nav.patents + '</a></li><li><a href="' + blogHref + '">' + nav.blogs + '</a></li><li><a href="#contact">' + nav.contact + '</a></li></ul>';
-    el.innerHTML = html;
-  }
-
-  function renderQuickNav(nav) {
-    var el = document.getElementById('quick-nav');
-    if (!el || !nav) return;
-    var blogHref = blogHubHref();
+    if (!nav) return;
+    var main = document.getElementById('main-nav');
+    var quick = document.getElementById('quick-nav');
     var links = [
       { href: '#news', label: nav.news },
-      { href: '#experience', label: nav.piLead },
       { href: '#research', label: nav.research },
+      { href: '#experience', label: nav.piLead },
       { href: '#publications', label: nav.papers },
       { href: '#patents', label: nav.patents },
-      { href: blogHref, label: nav.blogs },
+      { href: blogHubHref(), label: nav.blogs },
       { href: '#contact', label: nav.contact }
-    ].filter(function (l) { return l.label; });
-    el.innerHTML = links.map(function (l) {
-      return '<a href="' + l.href + '">' + l.label + '</a>';
-    }).join('');
+    ].filter(function (item) { return item.label; }).map(function (item) {
+      return '<a href="' + escapeHtml(item.href) + '">' + escapeHtml(item.label) + '</a>';
+    });
+    if (main) main.innerHTML = '<ul>' + links.map(function (link) {
+      return '<li>' + link + '</li>';
+    }).join('') + '</ul>';
+    if (quick) quick.innerHTML = links.join('');
   }
 
   function resolveAboutCopy(d, lang) {
@@ -590,7 +582,7 @@
     html = '';
 
     if (pi.workExperience && pi.workExperience.length) {
-      html += '<div class="research-block pi-exp-block"><div class="pi-work-heading"><h4 class="research-block-title">' + escapeHtml(L.work) + '</h4>' + institutions + '</div><ul class="pi-timeline">';
+      html += '<div class="research-block pi-exp-block"><div class="pi-work-heading"><h4 id="work-title" class="research-block-title">' + escapeHtml(L.work) + '</h4>' + institutions + '</div><ul class="pi-timeline">';
       pi.workExperience.forEach(function (w) {
         html += '<li><span class="pi-timeline-period">' + escapeHtml(w.period || '') + '</span>';
         html += '<span class="pi-timeline-body"><strong>' + escapeHtml(w.position || '') + '</strong>';

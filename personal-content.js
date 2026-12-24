@@ -81,13 +81,11 @@
     d.pi.workExperience = cn ? [
       {period:'2024年7月 — 至今',position:'浙江大学企业博士后 · 助理研究员',organization:'浙江大学滨江研究院 · 国产信创技术研究中心',location:'杭州滨江区'},
       {period:'2023年9月 — 2023年12月',position:'博士海外交流项目',organization:'新加坡科技研究局（A*STAR）',location:'新加坡'},
-      {period:'2020年3月 — 2020年8月',position:'软件开发工程师实习生',organization:'爱尔兰亚马逊数据服务有限公司（AWS）',location:'爱尔兰都柏林',description:'数据中心网络工程团队'},
-      {period:'2017年7月 — 2019年8月',position:'工程师',organization:'中国建筑第三工程局有限责任公司',location:'巴基斯坦伊斯兰堡、木尔坦',description:'巴基斯坦白沙瓦至卡拉奇高速公路项目'}
+      {period:'2020年3月 — 2020年8月',position:'软件开发工程师实习生',organization:'爱尔兰亚马逊数据服务有限公司（AWS）',location:'爱尔兰都柏林'}
     ] : [
       {period:'Jul. 2024 — Present',position:'Enterprise Postdoctoral Fellow · Assistant Researcher',organization:'Binjiang Institute of Zhejiang University',location:'Binjiang, Hangzhou',description:'Domestic Information Innovation Technology Research Center'},
       {period:'Sep. 2023 — Dec. 2023',position:'Overseas PhD Exchange Programme',organization:'Agency for Science, Technology and Research (A*STAR)',location:'Singapore'},
-      {period:'Mar. 2020 — Aug. 2020',position:'Software Development Engineer Intern',organization:'Amazon Data Services Ireland Ltd. (AWS)',location:'Dublin, Ireland',description:'Data Center Network Engineering Team'},
-      {period:'Jul. 2017 — Aug. 2019',position:'Engineer',organization:'China Construction Third Engineering Bureau Co., Ltd.',location:'Islamabad and Multan, Pakistan',description:'Peshawar–Karachi Motorway Project'}
+      {period:'Mar. 2020 — Aug. 2020',position:'Software Development Engineer Intern',organization:'Amazon Data Services Ireland Ltd. (AWS)',location:'Dublin, Ireland'}
     ];
     d.pi.projects = cn ? [
       {period:'2026年1月 — 2028年12月',title:'多模态大模型安全体系研究及应用',description:'广东省重点研发计划 · 项目骨干，单位内排名 2'},

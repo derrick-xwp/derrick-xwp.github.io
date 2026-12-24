@@ -133,6 +133,7 @@ h1,h2,h3,h4,.section-heading { font-weight:700!important; }
 .section,.section:nth-child(even),.section:nth-of-type(2n),#about { background:#fff; padding:36px 0; }
 /* Each boundary gets one gap on either side of its rule. */
 main#content > .section { padding-bottom:var(--divider-space); }
+main#content > #pi-info { padding-bottom:0; }
 main#content > .section + .section { padding-top:0; }
 main > .section > .container { padding-top:var(--divider-space); }
 main#content > .section > .container > h2 { margin-bottom:16px; }
@@ -157,7 +158,7 @@ main#content > .section > .container > h2 { margin-bottom:16px; }
 .pi-photo-wrap { border-radius:2px; }
 .pi-bio { margin-top:0; }
 .research-block.pi-exp-block { padding:0; background:transparent; border:0; }
-.pi-profile-details > .pi-exp-block {
+.pi-profile-details > .pi-exp-block + .pi-exp-block {
   margin-top:var(--divider-space);
   padding-top:var(--divider-space);
   border-top:1px solid #aeb4bb;
@@ -188,7 +189,7 @@ main#content > .section > .container > h2 { margin-bottom:16px; }
 .patent-entry-content .patent-card-status { display:inline; margin-right:8px; }
 .patent-card-badges { flex:0 0 70px; min-width:70px; }
 .patent-card-status { background:transparent; padding:0; }
-/* News sits between the introduction and experience, aligned with both. */
+/* News follows the introduction and leads into research. */
 #news, #experience { scroll-margin-top:96px; }
 #news {
   margin-top:26px;
@@ -296,7 +297,7 @@ main#content > .section > .container > h2 { margin-bottom:16px; }
 }
 .site-footer { background:#fff; padding:var(--divider-space) 0; }
 .site-footer .copyright { margin:0; padding-top:var(--divider-space); }
-/* Photo and work experience share the top row; all following sections span the page. */
+/* Photo and biography share the top row. Subsequent sections use the full page width. */
 :root { --profile-column:230px; --column-gap:32px; --page-gutter:24px; }
 .header-inner { max-width:var(--max-width); padding-inline:var(--page-gutter); }
 main > .section > .container,.site-footer > .container { width:100%; max-width:var(--max-width); margin-inline:auto; }
