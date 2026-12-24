@@ -41,7 +41,7 @@
       footerContactLabel: '联系：wenpxing@cityu.edu.hk',
       aboutTitle: '实习生招聘',
       aboutContent: '<p>欢迎对三维视觉、可信大模型与具身智能感兴趣的同学联系交流。实习申请请附上简历、研究兴趣及可投入时间。</p><p><a href="mailto:recruit@zju-if.com">实习申请：recruit@zju-if.com</a></p>',
-      news: [{date:'2026-10',dateLabel:'2026年10月',title:'6 篇合作论文发表于 EMNLP 2026',summary:'FIDES、DECENT、SRAF 发表于主会；TriLens、Composition Collapse、TTS-Guard 发表于 Findings。',link:'#publications'}, {date:'2026-04',dateLabel:'2026年4月',title:'2 篇合作论文获 ACL 2026 Findings 录用',summary:'Silencing the Guardrails 与 MCP-Guard。',link:'#publications'}]
+      news: [{date:'2026-12',dateLabel:'2026年12月',title:'2 篇合作论文被 ICLR 2027 接收',link:'#publications'}, {date:'2026-10',dateLabel:'2026年10月',title:'6 篇合作论文发表于 EMNLP 2026',summary:'FIDES、DECENT、SRAF 发表于主会；TriLens、Composition Collapse、TTS-Guard 发表于 Findings。',link:'#publications'}, {date:'2026-04',dateLabel:'2026年4月',title:'2 篇合作论文获 ACL 2026 Findings 录用',summary:'Silencing the Guardrails 与 MCP-Guard。',link:'#publications'}]
     },
     zhtw: {
       heroSubtitle: '博士後研究員 · 浙江大學',
@@ -58,7 +58,7 @@
       footerAffiliation:'College of Computer Science and Technology · Binjiang Institute of Zhejiang University',
       footerContactLabel:'Contact: wenpxing@cityu.edu.hk',aboutTitle:'Research internships',
       aboutContent:'<p>Students interested in 3D vision, trustworthy language models, and embodied AI are welcome to get in touch. Please include your CV, research interests, and availability.</p><p><a href="mailto:recruit@zju-if.com">Internship enquiries: recruit@zju-if.com</a></p>',
-      news:[{date:'2026-10',dateLabel:'October 2026',title:'Six co-authored papers at EMNLP 2026',summary:'FIDES, DECENT, and SRAF appear in the main proceedings; TriLens, Composition Collapse, and TTS-Guard appear in Findings.',link:'#publications'},{date:'2026-04',dateLabel:'April 2026',title:'Two co-authored papers accepted to Findings of ACL 2026',summary:'Silencing the Guardrails and MCP-Guard.',link:'#publications'}]
+      news:[{date:'2026-12',dateLabel:'December 2026',title:'Two co-authored papers accepted to ICLR 2027',link:'#publications'}, {date:'2026-10',dateLabel:'October 2026',title:'Six co-authored papers at EMNLP 2026',summary:'FIDES, DECENT, and SRAF appear in the main proceedings; TriLens, Composition Collapse, and TTS-Guard appear in Findings.',link:'#publications'},{date:'2026-04',dateLabel:'April 2026',title:'Two co-authored papers accepted to Findings of ACL 2026',summary:'Silencing the Guardrails and MCP-Guard.',link:'#publications'}]
     },
     ja:{heroSubtitle:'博士研究員 · 浙江大学',heroDesc:'私の研究は三次元ビジョンと信頼できる AI を中心に、ニューラルレンダリング、三次元再構成、大規模言語モデルの安全性と知的財産保護、マルチモーダル・エンボディド AI の安全性を扱います。',footerContactLabel:'連絡先：wenpxing@cityu.edu.hk'},
     ko:{heroSubtitle:'박사후연구원 · 저장대학교',heroDesc:'저는 3차원 비전과 신뢰할 수 있는 AI를 연구하며, 뉴럴 렌더링과 3차원 재구성, 언어 모델의 안전성과 지식재산 보호, 멀티모달 및 체화 AI 보안에 관심이 있습니다.',footerContactLabel:'연락처: wenpxing@cityu.edu.hk'},
